@@ -1,0 +1,188 @@
+{
+  "document": "Synthetic authorized library ground-floor plan",
+  "authorization": {
+    "authorized_by": "Demo Facilities Office",
+    "authorized_at": "2026-01-15",
+    "basis": "Demo fixture; not for real-world use"
+  },
+  "floor": {
+    "id": "library-l0",
+    "level": 0,
+    "name": "Ground floor",
+    "elevation_m": 0.0,
+    "height_m": 4.2,
+    "plan_status": "authorized",
+    "confidence": 0.92,
+    "rooms": [
+      {
+        "id": "reading-hall",
+        "name": "Reading Hall",
+        "type": "library",
+        "polygon": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                77.1922863,
+                28.5456288
+              ],
+              [
+                77.1924909,
+                28.5456288
+              ],
+              [
+                77.1924909,
+                28.5454492
+              ],
+              [
+                77.1922863,
+                28.5454492
+              ],
+              [
+                77.1922863,
+                28.5456288
+              ]
+            ]
+          ]
+        },
+        "confidence": 0.92,
+        "label": "Reading Hall"
+      },
+      {
+        "id": "service-desk",
+        "name": "Service Desk",
+        "type": "office",
+        "polygon": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                77.1925215,
+                28.5456019
+              ],
+              [
+                77.1926443,
+                28.5456019
+              ],
+              [
+                77.1926443,
+                28.5454761
+              ],
+              [
+                77.1925215,
+                28.5454761
+              ],
+              [
+                77.1925215,
+                28.5456019
+              ]
+            ]
+          ]
+        },
+        "confidence": 0.92,
+        "label": "Service Desk"
+      },
+      {
+        "id": "archive",
+        "name": "Archive",
+        "type": "library",
+        "polygon": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                77.1922863,
+                28.5454312
+              ],
+              [
+                77.1924909,
+                28.5454312
+              ],
+              [
+                77.1924909,
+                28.5453593
+              ],
+              [
+                77.1922863,
+                28.5453593
+              ],
+              [
+                77.1922863,
+                28.5454312
+              ]
+            ]
+          ]
+        },
+        "confidence": 0.92,
+        "label": "Archive"
+      },
+      {
+        "id": "quiet-room",
+        "name": "Quiet Room",
+        "type": "room",
+        "polygon": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                77.1925215,
+                28.5454312
+              ],
+              [
+                77.1926443,
+                28.5454312
+              ],
+              [
+                77.1926443,
+                28.5453593
+              ],
+              [
+                77.1925215,
+                28.5453593
+              ],
+              [
+                77.1925215,
+                28.5454312
+              ]
+            ]
+          ]
+        },
+        "confidence": 0.92,
+        "label": "Quiet Room"
+      }
+    ],
+    "corridors": [
+      {
+        "id": "library-corridor",
+        "name": "Main corridor",
+        "polygon": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                77.1922454,
+                28.5454725
+              ],
+              [
+                77.1926749,
+                28.5454725
+              ],
+              [
+                77.1926749,
+                28.5454438
+              ],
+              [
+                77.1922454,
+                28.5454438
+              ],
+              [
+                77.1922454,
+                28.5454725
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

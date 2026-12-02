@@ -1,0 +1,1648 @@
+{
+  "schema_version": "1.0",
+  "model_id": "demo-campus",
+  "project_id": "demo-example-university",
+  "coordinate_system": {
+    "type": "local-enu",
+    "origin": {
+      "lat": 28.545,
+      "lon": 77.192
+    },
+    "axes": {
+      "x": "east",
+      "y": "up",
+      "z": "south"
+    },
+    "units": "metres",
+    "up_axis": "Y",
+    "north_axis": "-Z",
+    "note": "Longitude/latitude are converted to metres; degrees are never used as distances."
+  },
+  "bounds": {
+    "minX": -153.99948400109042,
+    "maxX": 176.00172218686413,
+    "minY": -2.4990871377617485,
+    "maxY": 25.2,
+    "minZ": -143.00416593822297,
+    "maxZ": 156.99702593151903,
+    "width": 330.00120618795455,
+    "height": 27.699087137761747,
+    "depth": 300.001191869742,
+    "center": [
+      11.001119092886853,
+      11.350456431119126,
+      6.996429996648033
+    ]
+  },
+  "buildings": [
+    {
+      "id": "main-academic",
+      "name": "Main Academic Block",
+      "geometry_status": "estimated",
+      "confidence": 0.52,
+      "height_m": 22.5,
+      "height_estimated": true,
+      "floors_documented": 5,
+      "floors_total": 5,
+      "floor_height_m": 4.5,
+      "elevation_m": 0.0,
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.1910592,
+              28.5454941
+            ],
+            [
+              77.1918159,
+              28.5454941
+            ],
+            [
+              77.1918568,
+              28.5454581
+            ],
+            [
+              77.1918568,
+              28.5451707
+            ],
+            [
+              77.1918159,
+              28.5451347
+            ],
+            [
+              77.1910592,
+              28.5451347
+            ],
+            [
+              77.1910183,
+              28.5451707
+            ],
+            [
+              77.1910183,
+              28.5454581
+            ],
+            [
+              77.1910592,
+              28.5454941
+            ]
+          ]
+        ]
+      },
+      "footprint_local": [
+        [
+          [
+            [
+              -91.99869192767459,
+              -55.002960400665735
+            ],
+            [
+              -18.00272022091025,
+              -55.002960400665735
+            ],
+            [
+              -14.003202257436435,
+              -50.9954587323387
+            ],
+            [
+              -14.003202257436435,
+              -19.002237078210502
+            ],
+            [
+              -18.00272022091025,
+              -14.994735409487982
+            ],
+            [
+              -91.99869192767459,
+              -14.994735409487982
+            ],
+            [
+              -95.99820989114839,
+              -19.002237078210502
+            ],
+            [
+              -95.99820989114839,
+              -50.9954587323387
+            ]
+          ]
+        ]
+      ],
+      "coordinate_system": "wgs84",
+      "has_geometry": true,
+      "floors": [
+        {
+          "id": "main-academic-level-0",
+          "level": 0,
+          "name": "Level 0",
+          "elevation_m": 0.0,
+          "height_m": 4.5,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        },
+        {
+          "id": "main-academic-level-1",
+          "level": 1,
+          "name": "Level 1",
+          "elevation_m": 4.5,
+          "height_m": 4.5,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        },
+        {
+          "id": "main-academic-level-2",
+          "level": 2,
+          "name": "Level 2",
+          "elevation_m": 9.0,
+          "height_m": 4.5,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        },
+        {
+          "id": "main-academic-level-3",
+          "level": 3,
+          "name": "Level 3",
+          "elevation_m": 13.5,
+          "height_m": 4.5,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        },
+        {
+          "id": "main-academic-level-4",
+          "level": 4,
+          "name": "Level 4",
+          "elevation_m": 18.0,
+          "height_m": 4.5,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "name": "Central Library",
+      "geometry_status": "estimated",
+      "confidence": 0.56,
+      "height_m": 17.4,
+      "height_estimated": true,
+      "floors_documented": 4,
+      "floors_total": 4,
+      "floor_height_m": 4.35,
+      "elevation_m": 0.0,
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.192225,
+              28.5456468
+            ],
+            [
+              77.1926954,
+              28.5456468
+            ],
+            [
+              77.1927261,
+              28.5456198
+            ],
+            [
+              77.1927261,
+              28.5453683
+            ],
+            [
+              77.1926954,
+              28.5453414
+            ],
+            [
+              77.192225,
+              28.5453414
+            ],
+            [
+              77.1921943,
+              28.5453683
+            ],
+            [
+              77.1921943,
+              28.5456198
+            ],
+            [
+              77.192225,
+              28.5456468
+            ]
+          ]
+        ]
+      },
+      "footprint_local": [
+        [
+          [
+            [
+              22.002238184384062,
+              -72.00144664491046
+            ],
+            [
+              68.00158414961099,
+              -72.00144664491046
+            ],
+            [
+              71.0036673148554,
+              -68.99582039356632
+            ],
+            [
+              71.0036673148554,
+              -40.998968458951225
+            ],
+            [
+              68.00158414961099,
+              -38.00447415681649
+            ],
+            [
+              22.002238184384062,
+              -38.00447415681649
+            ],
+            [
+              19.000155019139655,
+              -40.998968458951225
+            ],
+            [
+              19.000155019139655,
+              -68.99582039356632
+            ]
+          ]
+        ]
+      ],
+      "coordinate_system": "wgs84",
+      "has_geometry": true,
+      "floors": [
+        {
+          "id": "library-l0",
+          "level": 0,
+          "name": "Ground floor",
+          "elevation_m": 0.0,
+          "height_m": 4.2,
+          "plan_status": "authorized",
+          "authorized": true,
+          "rooms": [
+            {
+              "id": "reading-hall",
+              "name": "Reading Hall",
+              "type": "library",
+              "level": 0,
+              "area_m2": 400.01,
+              "confidence": 0.92,
+              "centroid": [
+                38.0,
+                0.1,
+                -60.001
+              ],
+              "polygon_local": [
+                [
+                  [
+                    27.997,
+                    -69.998
+                  ],
+                  [
+                    48.004,
+                    -69.998
+                  ],
+                  [
+                    48.004,
+                    -50.005
+                  ],
+                  [
+                    27.997,
+                    -50.005
+                  ]
+                ]
+              ]
+            },
+            {
+              "id": "service-desk",
+              "name": "Service Desk",
+              "type": "office",
+              "level": 0,
+              "area_m2": 168.16,
+              "confidence": 0.92,
+              "centroid": [
+                57.0,
+                0.1,
+                -60.001
+              ],
+              "polygon_local": [
+                [
+                  [
+                    50.996,
+                    -67.003
+                  ],
+                  [
+                    63.005,
+                    -67.003
+                  ],
+                  [
+                    63.005,
+                    -52.999
+                  ],
+                  [
+                    50.996,
+                    -52.999
+                  ]
+                ]
+              ]
+            },
+            {
+              "id": "archive",
+              "name": "Archive",
+              "type": "library",
+              "level": 0,
+              "area_m2": 160.14,
+              "confidence": 0.92,
+              "centroid": [
+                38.0,
+                0.1,
+                -43.999
+              ],
+              "polygon_local": [
+                [
+                  [
+                    27.997,
+                    -48.001
+                  ],
+                  [
+                    48.004,
+                    -48.001
+                  ],
+                  [
+                    48.004,
+                    -39.997
+                  ],
+                  [
+                    27.997,
+                    -39.997
+                  ]
+                ]
+              ]
+            },
+            {
+              "id": "quiet-room",
+              "name": "Quiet Room",
+              "type": "room",
+              "level": 0,
+              "area_m2": 96.11,
+              "confidence": 0.92,
+              "centroid": [
+                57.0,
+                0.1,
+                -43.999
+              ],
+              "polygon_local": [
+                [
+                  [
+                    50.996,
+                    -48.001
+                  ],
+                  [
+                    63.005,
+                    -48.001
+                  ],
+                  [
+                    63.005,
+                    -39.997
+                  ],
+                  [
+                    50.996,
+                    -39.997
+                  ]
+                ]
+              ]
+            }
+          ],
+          "corridors": [
+            {
+              "id": "library-corridor",
+              "name": "Main corridor",
+              "centroid": [
+                44.997,
+                0.1,
+                -51.001
+              ],
+              "polygon_local": [
+                [
+                  [
+                    23.997,
+                    -52.598
+                  ],
+                  [
+                    65.997,
+                    -52.598
+                  ],
+                  [
+                    65.997,
+                    -49.404
+                  ],
+                  [
+                    23.997,
+                    -49.404
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "science-center",
+      "name": "Science Centre",
+      "geometry_status": "incomplete",
+      "confidence": 0.36,
+      "height_m": 19.2,
+      "height_estimated": true,
+      "floors_documented": 4,
+      "floors_total": 4,
+      "floor_height_m": 4.8,
+      "elevation_m": 0.0,
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.1929408,
+              28.5451258
+            ],
+            [
+              77.193309,
+              28.5451258
+            ],
+            [
+              77.193309,
+              28.5449281
+            ],
+            [
+              77.1935135,
+              28.5449281
+            ],
+            [
+              77.1935135,
+              28.5446946
+            ],
+            [
+              77.1929408,
+              28.5446946
+            ],
+            [
+              77.1929408,
+              28.5451258
+            ]
+          ]
+        ]
+      },
+      "footprint_local": [
+        [
+          [
+            [
+              91.99869192906422,
+              -14.00399194171451
+            ],
+            [
+              128.00413237088472,
+              -14.00399194171451
+            ],
+            [
+              128.00413237088472,
+              8.003871388235629
+            ],
+            [
+              148.00172218686413,
+              8.003871388235629
+            ],
+            [
+              148.00172218686413,
+              33.996972488489455
+            ],
+            [
+              91.99869192906422,
+              33.996972488489455
+            ]
+          ]
+        ]
+      ],
+      "coordinate_system": "wgs84",
+      "has_geometry": true,
+      "floors": [
+        {
+          "id": "science-center-level-0",
+          "level": 0,
+          "name": "Level 0",
+          "elevation_m": 0.0,
+          "height_m": 4.8,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        },
+        {
+          "id": "science-center-level-1",
+          "level": 1,
+          "name": "Level 1",
+          "elevation_m": 4.8,
+          "height_m": 4.8,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        },
+        {
+          "id": "science-center-level-2",
+          "level": 2,
+          "name": "Level 2",
+          "elevation_m": 9.6,
+          "height_m": 4.8,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        },
+        {
+          "id": "science-center-level-3",
+          "level": 3,
+          "name": "Level 3",
+          "elevation_m": 14.4,
+          "height_m": 4.8,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        }
+      ]
+    },
+    {
+      "id": "student-center",
+      "name": "Student Commons",
+      "geometry_status": "estimated",
+      "confidence": 0.41,
+      "height_m": 12.8,
+      "height_estimated": true,
+      "floors_documented": 3,
+      "floors_total": 3,
+      "floor_height_m": 4.27,
+      "elevation_m": 0.0,
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.1914478,
+              28.5446586
+            ],
+            [
+              77.1918364,
+              28.5446586
+            ],
+            [
+              77.1918875,
+              28.5446137
+            ],
+            [
+              77.1918875,
+              28.5443981
+            ],
+            [
+              77.1918364,
+              28.5443532
+            ],
+            [
+              77.1914478,
+              28.5443532
+            ],
+            [
+              77.1913967,
+              28.5443981
+            ],
+            [
+              77.1913967,
+              28.5446137
+            ],
+            [
+              77.1914478,
+              28.5446586
+            ]
+          ]
+        ]
+      },
+      "footprint_local": [
+        [
+          [
+            [
+              -53.99838188939527,
+              38.00447415681649
+            ],
+            [
+              -15.998071852505603,
+              38.00447415681649
+            ],
+            [
+              -11.001119090802383,
+              43.002719293707976
+            ],
+            [
+              -11.001119090802383,
+              67.00320150880995
+            ],
+            [
+              -15.998071852505603,
+              72.00144664530595
+            ],
+            [
+              -53.99838188939527,
+              72.00144664530595
+            ],
+            [
+              -58.99533465109849,
+              67.00320150880995
+            ],
+            [
+              -58.99533465109849,
+              43.002719293707976
+            ]
+          ]
+        ]
+      ],
+      "coordinate_system": "wgs84",
+      "has_geometry": true,
+      "floors": [
+        {
+          "id": "student-center-level-0",
+          "level": 0,
+          "name": "Level 0",
+          "elevation_m": 0.0,
+          "height_m": 4.27,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        },
+        {
+          "id": "student-center-level-1",
+          "level": 1,
+          "name": "Level 1",
+          "elevation_m": 4.27,
+          "height_m": 4.27,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        },
+        {
+          "id": "student-center-level-2",
+          "level": 2,
+          "name": "Level 2",
+          "elevation_m": 8.54,
+          "height_m": 4.27,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        }
+      ]
+    },
+    {
+      "id": "hostel-a",
+      "name": "Hostel A",
+      "geometry_status": "estimated",
+      "confidence": 0.39,
+      "height_m": 25.2,
+      "height_estimated": true,
+      "floors_documented": 7,
+      "floors_total": 7,
+      "floor_height_m": 3.6,
+      "elevation_m": 0.0,
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.1928488,
+              28.5443622
+            ],
+            [
+              77.1931965,
+              28.5443622
+            ],
+            [
+              77.1931965,
+              28.5438412
+            ],
+            [
+              77.1928488,
+              28.5438412
+            ],
+            [
+              77.1928488,
+              28.5443622
+            ]
+          ]
+        ]
+      },
+      "footprint_local": [
+        [
+          [
+            [
+              83.00222120388719,
+              70.99957122832306
+            ],
+            [
+              117.00301327869269,
+              70.99957122832306
+            ],
+            [
+              117.00301327869269,
+              128.997025931519
+            ],
+            [
+              83.00222120388719,
+              128.997025931519
+            ]
+          ]
+        ]
+      ],
+      "coordinate_system": "wgs84",
+      "has_geometry": true,
+      "floors": [
+        {
+          "id": "hostel-a-level-0",
+          "level": 0,
+          "name": "Level 0",
+          "elevation_m": 0.0,
+          "height_m": 3.6,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        },
+        {
+          "id": "hostel-a-level-1",
+          "level": 1,
+          "name": "Level 1",
+          "elevation_m": 3.6,
+          "height_m": 3.6,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        },
+        {
+          "id": "hostel-a-level-2",
+          "level": 2,
+          "name": "Level 2",
+          "elevation_m": 7.2,
+          "height_m": 3.6,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        },
+        {
+          "id": "hostel-a-level-3",
+          "level": 3,
+          "name": "Level 3",
+          "elevation_m": 10.8,
+          "height_m": 3.6,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        },
+        {
+          "id": "hostel-a-level-4",
+          "level": 4,
+          "name": "Level 4",
+          "elevation_m": 14.4,
+          "height_m": 3.6,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        },
+        {
+          "id": "hostel-a-level-5",
+          "level": 5,
+          "name": "Level 5",
+          "elevation_m": 18.0,
+          "height_m": 3.6,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        },
+        {
+          "id": "hostel-a-level-6",
+          "level": 6,
+          "name": "Level 6",
+          "elevation_m": 21.6,
+          "height_m": 3.6,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        }
+      ]
+    },
+    {
+      "id": "hostel-b",
+      "name": "Hostel B",
+      "geometry_status": "estimated",
+      "confidence": 0.37,
+      "height_m": 24.0,
+      "height_estimated": true,
+      "floors_documented": 7,
+      "floors_total": 7,
+      "floor_height_m": 3.43,
+      "elevation_m": 0.0,
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.1924397,
+              28.5443173
+            ],
+            [
+              77.1927465,
+              28.5443173
+            ],
+            [
+              77.1927465,
+              28.5438502
+            ],
+            [
+              77.1924397,
+              28.5438502
+            ],
+            [
+              77.1924397,
+              28.5443173
+            ]
+          ]
+        ]
+      },
+      "footprint_local": [
+        [
+          [
+            [
+              42.997262798592885,
+              75.99781636481906
+            ],
+            [
+              72.99853690992457,
+              75.99781636481906
+            ],
+            [
+              72.99853690992457,
+              127.99515051414065
+            ],
+            [
+              42.997262798592885,
+              127.99515051414065
+            ]
+          ]
+        ]
+      ],
+      "coordinate_system": "wgs84",
+      "has_geometry": true,
+      "floors": [
+        {
+          "id": "hostel-b-level-0",
+          "level": 0,
+          "name": "Level 0",
+          "elevation_m": 0.0,
+          "height_m": 3.43,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        },
+        {
+          "id": "hostel-b-level-1",
+          "level": 1,
+          "name": "Level 1",
+          "elevation_m": 3.43,
+          "height_m": 3.43,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        },
+        {
+          "id": "hostel-b-level-2",
+          "level": 2,
+          "name": "Level 2",
+          "elevation_m": 6.86,
+          "height_m": 3.43,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        },
+        {
+          "id": "hostel-b-level-3",
+          "level": 3,
+          "name": "Level 3",
+          "elevation_m": 10.29,
+          "height_m": 3.43,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        },
+        {
+          "id": "hostel-b-level-4",
+          "level": 4,
+          "name": "Level 4",
+          "elevation_m": 13.72,
+          "height_m": 3.43,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        },
+        {
+          "id": "hostel-b-level-5",
+          "level": 5,
+          "name": "Level 5",
+          "elevation_m": 17.15,
+          "height_m": 3.43,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        },
+        {
+          "id": "hostel-b-level-6",
+          "level": 6,
+          "name": "Level 6",
+          "elevation_m": 20.58,
+          "height_m": 3.43,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        }
+      ]
+    },
+    {
+      "id": "admin",
+      "name": "Administration",
+      "geometry_status": "estimated",
+      "confidence": 0.45,
+      "height_m": 11.0,
+      "height_estimated": true,
+      "floors_documented": 2,
+      "floors_total": 2,
+      "floor_height_m": 5.5,
+      "elevation_m": 0.0,
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.1907626,
+              28.5444969
+            ],
+            [
+              77.1910899,
+              28.5444969
+            ],
+            [
+              77.1911103,
+              28.544479
+            ],
+            [
+              77.1911103,
+              28.5442634
+            ],
+            [
+              77.1910899,
+              28.5442454
+            ],
+            [
+              77.1907626,
+              28.5442454
+            ],
+            [
+              77.1907422,
+              28.5442634
+            ],
+            [
+              77.1907422,
+              28.544479
+            ],
+            [
+              77.1907626,
+              28.5444969
+            ]
+          ]
+        ]
+      },
+      "footprint_local": [
+        [
+          [
+            [
+              -121.00253124077686,
+              56.004835818439595
+            ],
+            [
+              -88.99660876243017,
+              56.004835818439595
+            ],
+            [
+              -87.00173916597136,
+              57.99745470359144
+            ],
+            [
+              -87.00173916597136,
+              81.99793691869343
+            ],
+            [
+              -88.99660876243017,
+              84.0016877526592
+            ],
+            [
+              -121.00253124077686,
+              84.0016877526592
+            ],
+            [
+              -122.99740083584602,
+              81.99793691869343
+            ],
+            [
+              -122.99740083584602,
+              57.99745470359144
+            ]
+          ]
+        ]
+      ],
+      "coordinate_system": "wgs84",
+      "has_geometry": true,
+      "floors": [
+        {
+          "id": "admin-level-0",
+          "level": 0,
+          "name": "Level 0",
+          "elevation_m": 0.0,
+          "height_m": 5.5,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        },
+        {
+          "id": "admin-level-1",
+          "level": 1,
+          "name": "Level 1",
+          "elevation_m": 5.5,
+          "height_m": 5.5,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        }
+      ]
+    },
+    {
+      "id": "sports-pavilion",
+      "name": "Sports Pavilion",
+      "geometry_status": "estimated",
+      "confidence": 0.34,
+      "height_m": 8.5,
+      "height_estimated": true,
+      "floors_documented": 2,
+      "floors_total": 2,
+      "floor_height_m": 4.25,
+      "elevation_m": 0.0,
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.1907115,
+              28.5460331
+            ],
+            [
+              77.1912433,
+              28.5460331
+            ],
+            [
+              77.1912433,
+              28.5457636
+            ],
+            [
+              77.1907115,
+              28.5457636
+            ],
+            [
+              77.1907115,
+              28.5460331
+            ]
+          ]
+        ]
+      },
+      "footprint_local": [
+        [
+          [
+            [
+              -125.99948400109044,
+              -115.00416593822295
+            ],
+            [
+              -73.99597170676434,
+              -115.00416593822295
+            ],
+            [
+              -73.99597170676434,
+              -85.00356316964209
+            ],
+            [
+              -125.99948400109044,
+              -85.00356316964209
+            ]
+          ]
+        ]
+      ],
+      "coordinate_system": "wgs84",
+      "has_geometry": true,
+      "floors": [
+        {
+          "id": "sports-pavilion-level-0",
+          "level": 0,
+          "name": "Level 0",
+          "elevation_m": 0.0,
+          "height_m": 4.25,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        },
+        {
+          "id": "sports-pavilion-level-1",
+          "level": 1,
+          "name": "Level 1",
+          "elevation_m": 4.25,
+          "height_m": 4.25,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        }
+      ]
+    },
+    {
+      "id": "workshop",
+      "name": "Facilities Workshop",
+      "geometry_status": "estimated",
+      "confidence": 0.31,
+      "height_m": 7.0,
+      "height_estimated": true,
+      "floors_documented": 1,
+      "floors_total": 1,
+      "floor_height_m": 7.0,
+      "elevation_m": 0.0,
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.1919591,
+              28.5442005
+            ],
+            [
+              77.1922454,
+              28.5442005
+            ],
+            [
+              77.1922454,
+              28.5440029
+            ],
+            [
+              77.1919591,
+              28.5440029
+            ],
+            [
+              77.1919591,
+              28.5442005
+            ]
+          ]
+        ]
+      },
+      "footprint_local": [
+        [
+          [
+            [
+              -3.9995179620841657,
+              88.99993288955068
+            ],
+            [
+              23.997107780842875,
+              88.99993288955068
+            ],
+            [
+              23.997107780842875,
+              110.9966642702914
+            ],
+            [
+              -3.9995179620841657,
+              110.9966642702914
+            ]
+          ]
+        ]
+      ],
+      "coordinate_system": "wgs84",
+      "has_geometry": true,
+      "floors": [
+        {
+          "id": "workshop-level-0",
+          "level": 0,
+          "name": "Level 0",
+          "elevation_m": 0.0,
+          "height_m": 7.0,
+          "plan_status": "unknown",
+          "authorized": false,
+          "rooms": [],
+          "corridors": []
+        }
+      ]
+    },
+    {
+      "id": "unmapped-annex",
+      "name": "North Annex (footprint unavailable)",
+      "geometry_status": "missing",
+      "confidence": 0.0,
+      "height_m": null,
+      "height_estimated": true,
+      "floors_documented": null,
+      "floors_total": null,
+      "floor_height_m": null,
+      "elevation_m": null,
+      "footprint": null,
+      "footprint_local": [],
+      "coordinate_system": "wgs84",
+      "has_geometry": false,
+      "floors": []
+    }
+  ],
+  "terrain": {
+    "status": "estimated",
+    "grid": {
+      "cellsX": 41,
+      "cellsZ": 37
+    },
+    "bbox": {
+      "minX": -153.99948400109042,
+      "maxX": 176.00172218686413,
+      "minZ": -143.00416593822297,
+      "maxZ": 156.997025931519,
+      "width": 330.00120618795455,
+      "depth": 300.001191869742
+    },
+    "samples": [
+      {
+        "x": -140.003,
+        "z": -120.002,
+        "elevation_m": 0.2
+      },
+      {
+        "x": -80.0,
+        "z": -129.999,
+        "elevation_m": 0.5
+      },
+      {
+        "x": 0.0,
+        "z": -120.002,
+        "elevation_m": 0.35
+      },
+      {
+        "x": 99.998,
+        "z": -120.002,
+        "elevation_m": 0.15
+      },
+      {
+        "x": 149.997,
+        "z": -0.0,
+        "elevation_m": 0.0
+      },
+      {
+        "x": 99.998,
+        "z": 120.002,
+        "elevation_m": 0.25
+      },
+      {
+        "x": 0.0,
+        "z": 139.995,
+        "elevation_m": 0.4
+      },
+      {
+        "x": -99.998,
+        "z": 129.999,
+        "elevation_m": 0.55
+      },
+      {
+        "x": -149.997,
+        "z": 20.004,
+        "elevation_m": 0.3
+      },
+      {
+        "x": -19.998,
+        "z": -20.004,
+        "elevation_m": 0.1
+      },
+      {
+        "x": 69.996,
+        "z": 60.001,
+        "elevation_m": 0.05
+      }
+    ],
+    "source": "supplied elevation samples"
+  },
+  "paths": [
+    {
+      "id": "main-axis",
+      "name": "Main axis",
+      "kind": "footway",
+      "width_m": 4.0,
+      "length_m": 230.0,
+      "status": "estimated",
+      "lines": [
+        [
+          [
+            -110.001,
+            -0.0
+          ],
+          [
+            -60.003,
+            -0.0
+          ],
+          [
+            -15.001,
+            -0.0
+          ],
+          [
+            49.999,
+            -0.0
+          ],
+          [
+            119.995,
+            -0.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "library-walk",
+      "name": "Library walk",
+      "kind": "footway",
+      "width_m": 2.6,
+      "length_m": 66.4,
+      "status": "estimated",
+      "lines": [
+        [
+          [
+            -10.004,
+            -0.0
+          ],
+          [
+            19.998,
+            -25.002
+          ],
+          [
+            45.002,
+            -36.001
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "hostel-walk",
+      "name": "Hostel walk",
+      "kind": "footway",
+      "width_m": 2.4,
+      "length_m": 108.8,
+      "status": "estimated",
+      "lines": [
+        [
+          [
+            54.996,
+            -0.0
+          ],
+          [
+            75.003,
+            55.003
+          ],
+          [
+            80.0,
+            104.997
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "service-lane",
+      "name": "Service lane",
+      "kind": "service",
+      "width_m": 5.0,
+      "length_m": 207.1,
+      "status": "estimated",
+      "lines": [
+        [
+          [
+            -119.995,
+            90.002
+          ],
+          [
+            -80.0,
+            90.002
+          ],
+          [
+            -19.998,
+            120.002
+          ],
+          [
+            80.0,
+            120.002
+          ]
+        ]
+      ]
+    }
+  ],
+  "included_layers": [
+    "doors",
+    "interiors",
+    "paths",
+    "roofs",
+    "terrain",
+    "walls",
+    "windows"
+  ],
+  "sources": [
+    {
+      "id": "sample-dataset",
+      "title": "GeoTwin synthetic campus fixture",
+      "type": "generated sample",
+      "url": null,
+      "provider": "GeoTwin AI",
+      "retrieved_at": "2026-01-15T00:00:00Z",
+      "license": "CC0-1.0",
+      "confidence": 0.4
+    },
+    {
+      "id": "sample-plan",
+      "title": "Synthetic authorized library plan",
+      "type": "owner-supplied demo document",
+      "url": null,
+      "provider": "Demo Facilities Office",
+      "retrieved_at": "2026-01-15T00:00:00Z",
+      "license": "Demo use only",
+      "confidence": 0.9
+    },
+    {
+      "id": "sample-terrain",
+      "title": "Synthetic terrain elevation samples",
+      "type": "generated sample",
+      "url": null,
+      "provider": "GeoTwin AI",
+      "retrieved_at": "2026-01-15T00:00:00Z",
+      "license": "CC0-1.0",
+      "confidence": 0.25
+    },
+    {
+      "id": "src-main-academic",
+      "title": "GeoTwin synthetic demonstration fixture",
+      "type": "generated sample",
+      "url": null,
+      "provider": "GeoTwin AI",
+      "retrieved_at": "2026-01-15T00:00:00Z",
+      "license": "CC0-1.0",
+      "confidence": 0.35
+    },
+    {
+      "id": "src-library",
+      "title": "GeoTwin synthetic demonstration fixture",
+      "type": "generated sample",
+      "url": null,
+      "provider": "GeoTwin AI",
+      "retrieved_at": "2026-01-15T00:00:00Z",
+      "license": "CC0-1.0",
+      "confidence": 0.35
+    },
+    {
+      "id": "src-science-center",
+      "title": "GeoTwin synthetic demonstration fixture",
+      "type": "generated sample",
+      "url": null,
+      "provider": "GeoTwin AI",
+      "retrieved_at": "2026-01-15T00:00:00Z",
+      "license": "CC0-1.0",
+      "confidence": 0.35
+    },
+    {
+      "id": "src-student-center",
+      "title": "GeoTwin synthetic demonstration fixture",
+      "type": "generated sample",
+      "url": null,
+      "provider": "GeoTwin AI",
+      "retrieved_at": "2026-01-15T00:00:00Z",
+      "license": "CC0-1.0",
+      "confidence": 0.35
+    },
+    {
+      "id": "src-hostel-a",
+      "title": "GeoTwin synthetic demonstration fixture",
+      "type": "generated sample",
+      "url": null,
+      "provider": "GeoTwin AI",
+      "retrieved_at": "2026-01-15T00:00:00Z",
+      "license": "CC0-1.0",
+      "confidence": 0.35
+    },
+    {
+      "id": "src-hostel-b",
+      "title": "GeoTwin synthetic demonstration fixture",
+      "type": "generated sample",
+      "url": null,
+      "provider": "GeoTwin AI",
+      "retrieved_at": "2026-01-15T00:00:00Z",
+      "license": "CC0-1.0",
+      "confidence": 0.35
+    },
+    {
+      "id": "src-admin",
+      "title": "GeoTwin synthetic demonstration fixture",
+      "type": "generated sample",
+      "url": null,
+      "provider": "GeoTwin AI",
+      "retrieved_at": "2026-01-15T00:00:00Z",
+      "license": "CC0-1.0",
+      "confidence": 0.35
+    },
+    {
+      "id": "src-sports-pavilion",
+      "title": "GeoTwin synthetic demonstration fixture",
+      "type": "generated sample",
+      "url": null,
+      "provider": "GeoTwin AI",
+      "retrieved_at": "2026-01-15T00:00:00Z",
+      "license": "CC0-1.0",
+      "confidence": 0.35
+    },
+    {
+      "id": "src-workshop",
+      "title": "GeoTwin synthetic demonstration fixture",
+      "type": "generated sample",
+      "url": null,
+      "provider": "GeoTwin AI",
+      "retrieved_at": "2026-01-15T00:00:00Z",
+      "license": "CC0-1.0",
+      "confidence": 0.35
+    }
+  ],
+  "warnings": [
+    "Main Academic Block: synthetic footprint and dimensions supplied for demonstration only.",
+    "Main Academic Block: window spacing and dimensions are estimated, not surveyed openings.",
+    "Central Library: synthetic footprint and dimensions supplied for demonstration only.",
+    "Central Library: window spacing and dimensions are estimated, not surveyed openings.",
+    "Science Centre: east wing footprint is incomplete; volume is shown as an estimate.",
+    "Science Centre: roof type is unknown; no roof geometry was generated.",
+    "Science Centre: window spacing and dimensions are estimated, not surveyed openings.",
+    "Student Commons: synthetic footprint and dimensions supplied for demonstration only.",
+    "Student Commons: window spacing and dimensions are estimated, not surveyed openings.",
+    "Hostel A: synthetic footprint and dimensions supplied for demonstration only.",
+    "Hostel A: window spacing and dimensions are estimated, not surveyed openings.",
+    "Hostel B: synthetic footprint and dimensions supplied for demonstration only.",
+    "Hostel B: window spacing and dimensions are estimated, not surveyed openings.",
+    "Administration: synthetic footprint and dimensions supplied for demonstration only.",
+    "Administration: window spacing and dimensions are estimated, not surveyed openings.",
+    "Sports Pavilion: synthetic footprint and dimensions supplied for demonstration only.",
+    "Sports Pavilion: roof type is unknown; no roof geometry was generated.",
+    "Sports Pavilion: window spacing and dimensions are estimated, not surveyed openings.",
+    "Facilities Workshop: synthetic footprint and dimensions supplied for demonstration only.",
+    "Facilities Workshop: window spacing and dimensions are estimated, not surveyed openings.",
+    "North Annex: mentioned in research but no footprint was available. No geometry was invented.",
+    "North Annex (footprint unavailable): Footprint is missing.",
+    "North Annex (footprint unavailable): no usable footprint was supplied, so no building geometry was invented.",
+    "Synthetic demonstration fixture. This is not a survey of a real university and the location is illustrative.",
+    "Heights, facades, windows and doors are estimated where not supplied by the sample authorization.",
+    "No security-sensitive interior layout is included. The library rooms are a synthetic authorized-plan example."
+  ],
+  "dataset": {
+    "name": "Example University (synthetic demo)",
+    "is_sample": true,
+    "license": "CC0-1.0",
+    "note": "Synthetic data authored for the GeoTwin prototype. Not a real campus survey."
+  }
+}

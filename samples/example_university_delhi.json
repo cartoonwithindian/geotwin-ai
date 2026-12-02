@@ -1,0 +1,1162 @@
+{
+  "project_id": "demo-example-university",
+  "location": {
+    "name": "Example University, Delhi",
+    "display_name": "Example University",
+    "address": "Synthetic campus fixture \u00b7 Delhi, India",
+    "country": "India",
+    "lat": 28.545,
+    "lon": 77.192,
+    "elevation_m": 0.0,
+    "bbox": [
+      77.1907729,
+      28.5440119,
+      77.1935339,
+      28.5459881
+    ],
+    "timezone": "Asia/Kolkata"
+  },
+  "origin": {
+    "lat": 28.545,
+    "lon": 77.192
+  },
+  "confidence": 0.42,
+  "buildings": [
+    {
+      "id": "main-academic",
+      "name": "Main Academic Block",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.1910592,
+              28.5454941
+            ],
+            [
+              77.1918159,
+              28.5454941
+            ],
+            [
+              77.1918568,
+              28.5454581
+            ],
+            [
+              77.1918568,
+              28.5451707
+            ],
+            [
+              77.1918159,
+              28.5451347
+            ],
+            [
+              77.1910592,
+              28.5451347
+            ],
+            [
+              77.1910183,
+              28.5451707
+            ],
+            [
+              77.1910183,
+              28.5454581
+            ],
+            [
+              77.1910592,
+              28.5454941
+            ]
+          ]
+        ]
+      },
+      "geometry_status": "estimated",
+      "height_m": 22.5,
+      "height_estimated": true,
+      "floors_documented": 5,
+      "floors_total": 5,
+      "floor_height_m": 4.5,
+      "elevation_m": 0.0,
+      "roof_type": "flat",
+      "confidence": 0.52,
+      "windows": {
+        "status": "estimated",
+        "style": "punched",
+        "enabled": true,
+        "spacing_m": 4.2,
+        "width_m": 1.35,
+        "height_m": 1.45,
+        "sill_height_m": 1.2
+      },
+      "doors": {
+        "status": "estimated",
+        "entrance": {
+          "wall_index": 0,
+          "position": 0.5,
+          "width_m": 2.0
+        }
+      },
+      "sources": [
+        {
+          "id": "src-main-academic",
+          "title": "GeoTwin synthetic demonstration fixture",
+          "type": "generated sample",
+          "url": null,
+          "provider": "GeoTwin AI",
+          "retrieved_at": "2026-01-15T00:00:00Z",
+          "license": "CC0-1.0",
+          "confidence": 0.35
+        }
+      ],
+      "warnings": [
+        "Main Academic Block: synthetic footprint and dimensions supplied for demonstration only."
+      ],
+      "architecture_style": "modern institutional"
+    },
+    {
+      "id": "library",
+      "name": "Central Library",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.192225,
+              28.5456468
+            ],
+            [
+              77.1926954,
+              28.5456468
+            ],
+            [
+              77.1927261,
+              28.5456198
+            ],
+            [
+              77.1927261,
+              28.5453683
+            ],
+            [
+              77.1926954,
+              28.5453414
+            ],
+            [
+              77.192225,
+              28.5453414
+            ],
+            [
+              77.1921943,
+              28.5453683
+            ],
+            [
+              77.1921943,
+              28.5456198
+            ],
+            [
+              77.192225,
+              28.5456468
+            ]
+          ]
+        ]
+      },
+      "geometry_status": "estimated",
+      "height_m": 17.4,
+      "height_estimated": true,
+      "floors_documented": 4,
+      "floors_total": 4,
+      "floor_height_m": 4.35,
+      "elevation_m": 0.0,
+      "roof_type": "flat",
+      "confidence": 0.56,
+      "windows": {
+        "status": "estimated",
+        "style": "punched",
+        "enabled": true,
+        "spacing_m": 4.2,
+        "width_m": 1.35,
+        "height_m": 1.45,
+        "sill_height_m": 1.2
+      },
+      "doors": {
+        "status": "estimated",
+        "entrance": {
+          "wall_index": 0,
+          "position": 0.5,
+          "width_m": 2.0
+        }
+      },
+      "sources": [
+        {
+          "id": "src-library",
+          "title": "GeoTwin synthetic demonstration fixture",
+          "type": "generated sample",
+          "url": null,
+          "provider": "GeoTwin AI",
+          "retrieved_at": "2026-01-15T00:00:00Z",
+          "license": "CC0-1.0",
+          "confidence": 0.35
+        }
+      ],
+      "warnings": [
+        "Central Library: synthetic footprint and dimensions supplied for demonstration only."
+      ],
+      "interior_authorization": {
+        "authorized": true,
+        "basis": "Synthetic owner-supplied demonstration plan",
+        "document_ref": "samples/authorized_demo_plan.json",
+        "authorized_by": "Demo Facilities Office",
+        "authorized_at": "2026-01-15"
+      },
+      "floors": [
+        {
+          "id": "library-l0",
+          "level": 0,
+          "name": "Ground floor",
+          "elevation_m": 0.0,
+          "height_m": 4.2,
+          "plan_status": "authorized",
+          "confidence": 0.92,
+          "rooms": [
+            {
+              "id": "reading-hall",
+              "name": "Reading Hall",
+              "type": "library",
+              "polygon": {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      77.1922863,
+                      28.5456288
+                    ],
+                    [
+                      77.1924909,
+                      28.5456288
+                    ],
+                    [
+                      77.1924909,
+                      28.5454492
+                    ],
+                    [
+                      77.1922863,
+                      28.5454492
+                    ],
+                    [
+                      77.1922863,
+                      28.5456288
+                    ]
+                  ]
+                ]
+              },
+              "confidence": 0.92,
+              "label": "Reading Hall"
+            },
+            {
+              "id": "service-desk",
+              "name": "Service Desk",
+              "type": "office",
+              "polygon": {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      77.1925215,
+                      28.5456019
+                    ],
+                    [
+                      77.1926443,
+                      28.5456019
+                    ],
+                    [
+                      77.1926443,
+                      28.5454761
+                    ],
+                    [
+                      77.1925215,
+                      28.5454761
+                    ],
+                    [
+                      77.1925215,
+                      28.5456019
+                    ]
+                  ]
+                ]
+              },
+              "confidence": 0.92,
+              "label": "Service Desk"
+            },
+            {
+              "id": "archive",
+              "name": "Archive",
+              "type": "library",
+              "polygon": {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      77.1922863,
+                      28.5454312
+                    ],
+                    [
+                      77.1924909,
+                      28.5454312
+                    ],
+                    [
+                      77.1924909,
+                      28.5453593
+                    ],
+                    [
+                      77.1922863,
+                      28.5453593
+                    ],
+                    [
+                      77.1922863,
+                      28.5454312
+                    ]
+                  ]
+                ]
+              },
+              "confidence": 0.92,
+              "label": "Archive"
+            },
+            {
+              "id": "quiet-room",
+              "name": "Quiet Room",
+              "type": "room",
+              "polygon": {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      77.1925215,
+                      28.5454312
+                    ],
+                    [
+                      77.1926443,
+                      28.5454312
+                    ],
+                    [
+                      77.1926443,
+                      28.5453593
+                    ],
+                    [
+                      77.1925215,
+                      28.5453593
+                    ],
+                    [
+                      77.1925215,
+                      28.5454312
+                    ]
+                  ]
+                ]
+              },
+              "confidence": 0.92,
+              "label": "Quiet Room"
+            }
+          ],
+          "corridors": [
+            {
+              "id": "library-corridor",
+              "name": "Main corridor",
+              "polygon": {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      77.1922454,
+                      28.5454725
+                    ],
+                    [
+                      77.1926749,
+                      28.5454725
+                    ],
+                    [
+                      77.1926749,
+                      28.5454438
+                    ],
+                    [
+                      77.1922454,
+                      28.5454438
+                    ],
+                    [
+                      77.1922454,
+                      28.5454725
+                    ]
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "science-center",
+      "name": "Science Centre",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.1929408,
+              28.5451258
+            ],
+            [
+              77.193309,
+              28.5451258
+            ],
+            [
+              77.193309,
+              28.5449281
+            ],
+            [
+              77.1935135,
+              28.5449281
+            ],
+            [
+              77.1935135,
+              28.5446946
+            ],
+            [
+              77.1929408,
+              28.5446946
+            ],
+            [
+              77.1929408,
+              28.5451258
+            ]
+          ]
+        ]
+      },
+      "geometry_status": "incomplete",
+      "height_m": 19.2,
+      "height_estimated": true,
+      "floors_documented": 4,
+      "floors_total": 4,
+      "floor_height_m": 4.8,
+      "elevation_m": 0.0,
+      "roof_type": "unknown",
+      "confidence": 0.36,
+      "windows": {
+        "status": "estimated",
+        "style": "punched",
+        "enabled": true,
+        "spacing_m": 4.2,
+        "width_m": 1.35,
+        "height_m": 1.45,
+        "sill_height_m": 1.2
+      },
+      "doors": {
+        "status": "estimated",
+        "entrance": {
+          "wall_index": 0,
+          "position": 0.5,
+          "width_m": 2.0
+        }
+      },
+      "sources": [
+        {
+          "id": "src-science-center",
+          "title": "GeoTwin synthetic demonstration fixture",
+          "type": "generated sample",
+          "url": null,
+          "provider": "GeoTwin AI",
+          "retrieved_at": "2026-01-15T00:00:00Z",
+          "license": "CC0-1.0",
+          "confidence": 0.35
+        }
+      ],
+      "warnings": [
+        "Science Centre: east wing footprint is incomplete; volume is shown as an estimate."
+      ]
+    },
+    {
+      "id": "student-center",
+      "name": "Student Commons",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.1914478,
+              28.5446586
+            ],
+            [
+              77.1918364,
+              28.5446586
+            ],
+            [
+              77.1918875,
+              28.5446137
+            ],
+            [
+              77.1918875,
+              28.5443981
+            ],
+            [
+              77.1918364,
+              28.5443532
+            ],
+            [
+              77.1914478,
+              28.5443532
+            ],
+            [
+              77.1913967,
+              28.5443981
+            ],
+            [
+              77.1913967,
+              28.5446137
+            ],
+            [
+              77.1914478,
+              28.5446586
+            ]
+          ]
+        ]
+      },
+      "geometry_status": "estimated",
+      "height_m": 12.8,
+      "height_estimated": true,
+      "floors_documented": 3,
+      "floors_total": 3,
+      "floor_height_m": 4.27,
+      "elevation_m": 0.0,
+      "roof_type": "flat",
+      "confidence": 0.41,
+      "windows": {
+        "status": "estimated",
+        "style": "punched",
+        "enabled": true,
+        "spacing_m": 4.2,
+        "width_m": 1.35,
+        "height_m": 1.45,
+        "sill_height_m": 1.2
+      },
+      "doors": {
+        "status": "estimated",
+        "entrance": {
+          "wall_index": 0,
+          "position": 0.5,
+          "width_m": 2.0
+        }
+      },
+      "sources": [
+        {
+          "id": "src-student-center",
+          "title": "GeoTwin synthetic demonstration fixture",
+          "type": "generated sample",
+          "url": null,
+          "provider": "GeoTwin AI",
+          "retrieved_at": "2026-01-15T00:00:00Z",
+          "license": "CC0-1.0",
+          "confidence": 0.35
+        }
+      ],
+      "warnings": [
+        "Student Commons: synthetic footprint and dimensions supplied for demonstration only."
+      ]
+    },
+    {
+      "id": "hostel-a",
+      "name": "Hostel A",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.1928488,
+              28.5443622
+            ],
+            [
+              77.1931965,
+              28.5443622
+            ],
+            [
+              77.1931965,
+              28.5438412
+            ],
+            [
+              77.1928488,
+              28.5438412
+            ],
+            [
+              77.1928488,
+              28.5443622
+            ]
+          ]
+        ]
+      },
+      "geometry_status": "estimated",
+      "height_m": 25.2,
+      "height_estimated": true,
+      "floors_documented": 7,
+      "floors_total": 7,
+      "floor_height_m": 3.6,
+      "elevation_m": 0.0,
+      "roof_type": "flat",
+      "confidence": 0.39,
+      "windows": {
+        "status": "estimated",
+        "style": "punched",
+        "enabled": true,
+        "spacing_m": 4.2,
+        "width_m": 1.35,
+        "height_m": 1.45,
+        "sill_height_m": 1.2
+      },
+      "doors": {
+        "status": "estimated",
+        "entrance": {
+          "wall_index": 0,
+          "position": 0.5,
+          "width_m": 2.0
+        }
+      },
+      "sources": [
+        {
+          "id": "src-hostel-a",
+          "title": "GeoTwin synthetic demonstration fixture",
+          "type": "generated sample",
+          "url": null,
+          "provider": "GeoTwin AI",
+          "retrieved_at": "2026-01-15T00:00:00Z",
+          "license": "CC0-1.0",
+          "confidence": 0.35
+        }
+      ],
+      "warnings": [
+        "Hostel A: synthetic footprint and dimensions supplied for demonstration only."
+      ]
+    },
+    {
+      "id": "hostel-b",
+      "name": "Hostel B",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.1924397,
+              28.5443173
+            ],
+            [
+              77.1927465,
+              28.5443173
+            ],
+            [
+              77.1927465,
+              28.5438502
+            ],
+            [
+              77.1924397,
+              28.5438502
+            ],
+            [
+              77.1924397,
+              28.5443173
+            ]
+          ]
+        ]
+      },
+      "geometry_status": "estimated",
+      "height_m": 24.0,
+      "height_estimated": true,
+      "floors_documented": 7,
+      "floors_total": 7,
+      "floor_height_m": 3.43,
+      "elevation_m": 0.0,
+      "roof_type": "flat",
+      "confidence": 0.37,
+      "windows": {
+        "status": "estimated",
+        "style": "punched",
+        "enabled": true,
+        "spacing_m": 4.2,
+        "width_m": 1.35,
+        "height_m": 1.45,
+        "sill_height_m": 1.2
+      },
+      "doors": {
+        "status": "estimated",
+        "entrance": {
+          "wall_index": 0,
+          "position": 0.5,
+          "width_m": 2.0
+        }
+      },
+      "sources": [
+        {
+          "id": "src-hostel-b",
+          "title": "GeoTwin synthetic demonstration fixture",
+          "type": "generated sample",
+          "url": null,
+          "provider": "GeoTwin AI",
+          "retrieved_at": "2026-01-15T00:00:00Z",
+          "license": "CC0-1.0",
+          "confidence": 0.35
+        }
+      ],
+      "warnings": [
+        "Hostel B: synthetic footprint and dimensions supplied for demonstration only."
+      ]
+    },
+    {
+      "id": "admin",
+      "name": "Administration",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.1907626,
+              28.5444969
+            ],
+            [
+              77.1910899,
+              28.5444969
+            ],
+            [
+              77.1911103,
+              28.544479
+            ],
+            [
+              77.1911103,
+              28.5442634
+            ],
+            [
+              77.1910899,
+              28.5442454
+            ],
+            [
+              77.1907626,
+              28.5442454
+            ],
+            [
+              77.1907422,
+              28.5442634
+            ],
+            [
+              77.1907422,
+              28.544479
+            ],
+            [
+              77.1907626,
+              28.5444969
+            ]
+          ]
+        ]
+      },
+      "geometry_status": "estimated",
+      "height_m": 11.0,
+      "height_estimated": true,
+      "floors_documented": 2,
+      "floors_total": 2,
+      "floor_height_m": 5.5,
+      "elevation_m": 0.0,
+      "roof_type": "flat",
+      "confidence": 0.45,
+      "windows": {
+        "status": "estimated",
+        "style": "punched",
+        "enabled": true,
+        "spacing_m": 4.2,
+        "width_m": 1.35,
+        "height_m": 1.45,
+        "sill_height_m": 1.2
+      },
+      "doors": {
+        "status": "estimated",
+        "entrance": {
+          "wall_index": 0,
+          "position": 0.5,
+          "width_m": 2.0
+        }
+      },
+      "sources": [
+        {
+          "id": "src-admin",
+          "title": "GeoTwin synthetic demonstration fixture",
+          "type": "generated sample",
+          "url": null,
+          "provider": "GeoTwin AI",
+          "retrieved_at": "2026-01-15T00:00:00Z",
+          "license": "CC0-1.0",
+          "confidence": 0.35
+        }
+      ],
+      "warnings": [
+        "Administration: synthetic footprint and dimensions supplied for demonstration only."
+      ]
+    },
+    {
+      "id": "sports-pavilion",
+      "name": "Sports Pavilion",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.1907115,
+              28.5460331
+            ],
+            [
+              77.1912433,
+              28.5460331
+            ],
+            [
+              77.1912433,
+              28.5457636
+            ],
+            [
+              77.1907115,
+              28.5457636
+            ],
+            [
+              77.1907115,
+              28.5460331
+            ]
+          ]
+        ]
+      },
+      "geometry_status": "estimated",
+      "height_m": 8.5,
+      "height_estimated": true,
+      "floors_documented": 2,
+      "floors_total": 2,
+      "floor_height_m": 4.25,
+      "elevation_m": 0.0,
+      "roof_type": "unknown",
+      "confidence": 0.34,
+      "windows": {
+        "status": "estimated",
+        "style": "punched",
+        "enabled": true,
+        "spacing_m": 4.2,
+        "width_m": 1.35,
+        "height_m": 1.45,
+        "sill_height_m": 1.2
+      },
+      "doors": {
+        "status": "estimated",
+        "entrance": {
+          "wall_index": 0,
+          "position": 0.5,
+          "width_m": 2.0
+        }
+      },
+      "sources": [
+        {
+          "id": "src-sports-pavilion",
+          "title": "GeoTwin synthetic demonstration fixture",
+          "type": "generated sample",
+          "url": null,
+          "provider": "GeoTwin AI",
+          "retrieved_at": "2026-01-15T00:00:00Z",
+          "license": "CC0-1.0",
+          "confidence": 0.35
+        }
+      ],
+      "warnings": [
+        "Sports Pavilion: synthetic footprint and dimensions supplied for demonstration only."
+      ]
+    },
+    {
+      "id": "workshop",
+      "name": "Facilities Workshop",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.1919591,
+              28.5442005
+            ],
+            [
+              77.1922454,
+              28.5442005
+            ],
+            [
+              77.1922454,
+              28.5440029
+            ],
+            [
+              77.1919591,
+              28.5440029
+            ],
+            [
+              77.1919591,
+              28.5442005
+            ]
+          ]
+        ]
+      },
+      "geometry_status": "estimated",
+      "height_m": 7.0,
+      "height_estimated": true,
+      "floors_documented": 1,
+      "floors_total": 1,
+      "floor_height_m": 7.0,
+      "elevation_m": 0.0,
+      "roof_type": "flat",
+      "confidence": 0.31,
+      "windows": null,
+      "doors": {
+        "status": "estimated",
+        "entrance": {
+          "wall_index": 0,
+          "position": 0.5,
+          "width_m": 2.0
+        }
+      },
+      "sources": [
+        {
+          "id": "src-workshop",
+          "title": "GeoTwin synthetic demonstration fixture",
+          "type": "generated sample",
+          "url": null,
+          "provider": "GeoTwin AI",
+          "retrieved_at": "2026-01-15T00:00:00Z",
+          "license": "CC0-1.0",
+          "confidence": 0.35
+        }
+      ],
+      "warnings": [
+        "Facilities Workshop: synthetic footprint and dimensions supplied for demonstration only."
+      ]
+    },
+    {
+      "id": "unmapped-annex",
+      "name": "North Annex (footprint unavailable)",
+      "footprint": null,
+      "geometry_status": "missing",
+      "height_m": null,
+      "floors_documented": null,
+      "confidence": 0.0,
+      "sources": [],
+      "warnings": [
+        "North Annex: mentioned in research but no footprint was available. No geometry was invented."
+      ]
+    }
+  ],
+  "terrain": {
+    "status": "estimated",
+    "samples": [
+      {
+        "lon": 77.1905683,
+        "lat": 28.546078,
+        "elevation_m": 0.2
+      },
+      {
+        "lon": 77.1911819,
+        "lat": 28.5461678,
+        "elevation_m": 0.5
+      },
+      {
+        "lon": 77.192,
+        "lat": 28.546078,
+        "elevation_m": 0.35
+      },
+      {
+        "lon": 77.1930226,
+        "lat": 28.546078,
+        "elevation_m": 0.15
+      },
+      {
+        "lon": 77.1935339,
+        "lat": 28.545,
+        "elevation_m": 0.0
+      },
+      {
+        "lon": 77.1930226,
+        "lat": 28.543922,
+        "elevation_m": 0.25
+      },
+      {
+        "lon": 77.192,
+        "lat": 28.5437424,
+        "elevation_m": 0.4
+      },
+      {
+        "lon": 77.1909774,
+        "lat": 28.5438322,
+        "elevation_m": 0.55
+      },
+      {
+        "lon": 77.1904661,
+        "lat": 28.5448203,
+        "elevation_m": 0.3
+      },
+      {
+        "lon": 77.1917955,
+        "lat": 28.5451797,
+        "elevation_m": 0.1
+      },
+      {
+        "lon": 77.1927158,
+        "lat": 28.544461,
+        "elevation_m": 0.05
+      }
+    ],
+    "bbox": {
+      "minX": -120,
+      "maxX": 150,
+      "minZ": -110,
+      "maxZ": 130,
+      "width": 270,
+      "depth": 240
+    }
+  },
+  "paths": [
+    {
+      "id": "main-axis",
+      "name": "Main axis",
+      "kind": "footway",
+      "width_m": 4.0,
+      "status": "estimated",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.1908751,
+            28.545
+          ],
+          [
+            77.1913864,
+            28.545
+          ],
+          [
+            77.1918466,
+            28.545
+          ],
+          [
+            77.1925113,
+            28.545
+          ],
+          [
+            77.1932271,
+            28.545
+          ]
+        ]
+      }
+    },
+    {
+      "id": "library-walk",
+      "name": "Library walk",
+      "kind": "footway",
+      "width_m": 2.6,
+      "status": "estimated",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.1918977,
+            28.545
+          ],
+          [
+            77.1922045,
+            28.5452246
+          ],
+          [
+            77.1924602,
+            28.5453234
+          ]
+        ]
+      }
+    },
+    {
+      "id": "hostel-walk",
+      "name": "Hostel walk",
+      "kind": "footway",
+      "width_m": 2.4,
+      "status": "estimated",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.1925624,
+            28.545
+          ],
+          [
+            77.192767,
+            28.5445059
+          ],
+          [
+            77.1928181,
+            28.5440568
+          ]
+        ]
+      }
+    },
+    {
+      "id": "service-lane",
+      "name": "Service lane",
+      "kind": "service",
+      "width_m": 5.0,
+      "status": "estimated",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.1907729,
+            28.5441915
+          ],
+          [
+            77.1911819,
+            28.5441915
+          ],
+          [
+            77.1917955,
+            28.543922
+          ],
+          [
+            77.1928181,
+            28.543922
+          ]
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "sample-dataset",
+      "title": "GeoTwin synthetic campus fixture",
+      "type": "generated sample",
+      "url": null,
+      "provider": "GeoTwin AI",
+      "retrieved_at": "2026-01-15T00:00:00Z",
+      "license": "CC0-1.0",
+      "confidence": 0.4
+    },
+    {
+      "id": "sample-plan",
+      "title": "Synthetic authorized library plan",
+      "type": "owner-supplied demo document",
+      "url": null,
+      "provider": "Demo Facilities Office",
+      "retrieved_at": "2026-01-15T00:00:00Z",
+      "license": "Demo use only",
+      "confidence": 0.9
+    },
+    {
+      "id": "sample-terrain",
+      "title": "Synthetic terrain elevation samples",
+      "type": "generated sample",
+      "url": null,
+      "provider": "GeoTwin AI",
+      "retrieved_at": "2026-01-15T00:00:00Z",
+      "license": "CC0-1.0",
+      "confidence": 0.25
+    }
+  ],
+  "warnings": [
+    "Synthetic demonstration fixture. This is not a survey of a real university and the location is illustrative.",
+    "Heights, facades, windows and doors are estimated where not supplied by the sample authorization.",
+    "No security-sensitive interior layout is included. The library rooms are a synthetic authorized-plan example."
+  ],
+  "dataset": {
+    "name": "Example University (synthetic demo)",
+    "is_sample": true,
+    "license": "CC0-1.0",
+    "note": "Synthetic data authored for the GeoTwin prototype. Not a real campus survey."
+  }
+}

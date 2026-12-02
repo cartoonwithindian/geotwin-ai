@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0f14" />
+    <meta
+      name="description"
+      content="GeoTwin AI builds interactive, source-labelled 3D digital twins from geographic research data."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>GeoTwin AI — build a living model of place</title>
+    <script src="/config.js"></script>
+  </head>
+  <body>
+    <div id="app" class="app-shell is-empty">
+      <header class="topbar">
+        <button
+          id="sidebar-toggle"
+          class="icon-button mobile-only"
+          type="button"
+          aria-label="Open project panel"
+          aria-controls="sidebar"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
+        </button>
+
+        <a class="brand" href="/" aria-label="GeoTwin AI home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32">
+              <path d="M16 3.5 27 9.5v13L16 28.5 5 22.5v-13L16 3.5Z" />
+              <path d="m5 9.5 11 6 11-6M16 15.5v13" />
+              <path d="m10.5 6.5 11 6" />
+            </svg>
+          </span>
+          <span class="brand-type">
+            <span class="brand-name">GeoTwin<span>AI</span></span>
+            <span class="brand-sub">GEOGRAPHIC DIGITAL TWIN</span>
+          </span>
+        </a>
+
+        <form id="search-form" class="search" role="search" autocomplete="off">
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.2 4.2" /></svg>
+          </span>
+          <label class="sr-only" for="search-input">Campus, building or place</label>
+          <input
+            id="search-input"
+            name="location"
+            type="search"
+            placeholder="Search a campus, building or place…"
+            spellcheck="false"
+            maxlength="180"
+            required
+          />
+          <span id="search-hint" class="search-hint" aria-hidden="true">e.g. Example University, Delhi</span>
+          <button id="search-submit" class="search-submit" type="submit">
+            <span class="search-submit-label">Build twin</span>
+            <span class="button-spinner" aria-hidden="true"></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+          </button>
+        </form>
+
+        <div class="topbar-actions">
+          <span id="connection-status" class="connection-pill" data-state="idle" title="Backend connection status">
+            <span class="connection-dot" aria-hidden="true"></span>
+            <span id="connection-label">Standby</span>
+          </span>
+          <button id="help-button" class="icon-button" type="button" aria-label="About this prototype" title="About this prototype">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M9.8 9.2a2.3 2.3 0 0 1 4.5.7c0 1.5-2.3 1.8-2.3 3.4M12 17h.01" /></svg>
+          </button>
+          <button
+            id="inspector-toggle"
+            class="icon-button mobile-only"
+            type="button"
+            aria-label="Open inspection panel"
+            aria-controls="inspector"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21 8v8l-9 4.5L3 16V8l9-4.5Z" /><path d="M3 8l9 4.5L21 8M12 12.5V21" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="app-body">
+        <aside id="sidebar" class="sidebar" aria-label="Project information">
+          <div class="sidebar-scroll">
+            <section id="project-summary" class="panel project-summary" aria-labelledby="project-heading">
+              <div class="panel-heading">
+                <span class="eyebrow">Project</span>
+                <span id="project-mode-badge" class="badge badge-neutral">NO PROJECT</span>
+              </div>
+              <h2 id="project-heading" class="project-title">Awaiting a location</h2>
+              <p id="project-subtitle" class="panel-copy">
+                Enter a place to research its footprint, documented architecture and context.
+              </p>
+              <div id="project-stats" class="project-stats" hidden></div>
+            </section>
+
+            <section id="progress-panel" class="panel progress-panel" aria-labelledby="progress-heading">
+              <div class="panel-heading">
+                <span class="eyebrow">Reconstruction</span>
+                <span id="progress-percent" class="mono-label">0%</span>
+              </div>
+              <h2 id="progress-heading" class="panel-title">Pipeline</h2>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span id="progress-bar" class="progress-bar"></span>
+              </div>
+              <ol id="progress-steps" class="progress-steps"></ol>
+            </section>
+
+            <section id="hierarchy-panel" class="panel hierarchy-panel" aria-labelledby="hierarchy-heading">
+              <div class="panel-heading">
+                <span class="eyebrow">Campus</span>
+                <span id="building-count" class="mono-label">0</span>
+              </div>
+              <h2 id="hierarchy-heading" class="panel-title">Building hierarchy</h2>
+              <div id="building-list" class="building-list">
+                <p class="empty-copy">Buildings appear once research has identified footprints.</p>
+              </div>
+            </section>
+
+            <section id="source-panel" class="panel source-panel" aria-labelledby="source-heading">
+              <div class="panel-heading">
+                <span class="eyebrow">Provenance</span>
+                <span id="confidence-badge" class="badge badge-neutral">—</span>
+              </div>
+              <h2 id="source-heading" class="panel-title">Sources &amp; confidence</h2>
+              <div id="source-list" class="source-list">
+                <p class="empty-copy">Sources will be listed with retrieved data. Nothing is shown as verified without a source.</p>
+              </div>
+            </section>
+          </div>
+
+          <footer class="sidebar-footer">
+            <span class="footer-mark">GT</span>
+            <span>Prototype · data provenance visible</span>
+            <span class="footer-version">v0.1</span>
+          </footer>
+        </aside>
+
+        <main id="viewport-panel" class="viewport-panel">
+          <div id="viewport" class="viewport" aria-label="Interactive 3D campus viewer"></div>
+
+          <div class="viewport-header">
+            <div class="location-breadcrumb">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="viewport-location">NO ACTIVE MODEL</span>
+              <span id="viewport-crs" class="crumb-muted">LOCAL ENU</span>
+            </div>
+            <div id="viewer-meta" class="viewer-meta">
+              <span id="model-engine" class="meta-chip">THREE.JS</span>
+            </div>
+          </div>
+
+          <div class="orientation-widget" aria-hidden="true">
+            <span class="north">N</span>
+            <span class="compass-needle"></span>
+            <span class="axis-label axis-n">N</span>
+            <span class="axis-label axis-e">E</span>
+            <span class="axis-label axis-s">S</span>
+            <span class="axis-label axis-w">W</span>
+          </div>
+
+          <section id="empty-state" class="empty-state" aria-labelledby="empty-title">
+            <div class="empty-art" aria-hidden="true">
+              <div class="empty-grid"></div>
+              <svg class="empty-isometric" viewBox="0 0 440 300">
+                <defs>
+                  <linearGradient id="isoFade" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#5eead4" stop-opacity=".7" />
+                    <stop offset="1" stop-color="#2dd4bf" stop-opacity=".08" />
+                  </linearGradient>
+                </defs>
+                <g fill="none" stroke="url(#isoFade)" stroke-width="1.1">
+                  <path d="M220 38 390 134 220 230 50 134 220 38Z" />
+                  <path d="M220 74 354 150 220 226 86 150 220 74Z" opacity=".55" />
+                  <path d="M220 110 318 166 220 222 122 166 220 110Z" opacity=".32" />
+                  <path d="M220 38v192M50 134l340 0M86 150l268 0M122 166l196 0" opacity=".32" />
+                  <path d="M168 119v76m-46-102v76m92-50v76m46-102v76" opacity=".55" />
+                  <path d="M142 93l46-27 46 27v76l-46 27-46-27V93Z" opacity=".8" />
+                  <path d="M188 66v76m-46-50 46 27 46-27" opacity=".55" />
+                  <circle cx="220" cy="166" r="2.2" fill="#5eead4" stroke="none" />
+                </g>
+                <g fill="#5eead4" font-family="monospace" font-size="7" opacity=".55">
+                  <text x="55" y="283">PROJECTION: LOCAL ENU</text>
+                  <text x="330" y="283">UNITS: METRES</text>
+                  <text x="55" y="32">GEOTWIN / FIELD 01</text>
+                </g>
+              </svg>
+            </div>
+            <span class="eyebrow">Start a reconstruction</span>
+            <h1 id="empty-title">Build a living model<br /><em>of a real place.</em></h1>
+            <p>
+              Search a campus or building. GeoTwin researches geography, traces footprints and
+              constructs an interactive 3D twin — with every estimated surface labelled.
+            </p>
+            <div class="empty-actions">
+              <button id="demo-button" class="button button-primary" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" /></svg>
+                Load demo campus
+              </button>
+              <button id="examples-toggle" class="button button-ghost" type="button">Try an example</button>
+            </div>
+            <div id="example-chips" class="example-chips" hidden>
+              <button type="button" data-example="Example University, Delhi">Example University, Delhi</button>
+              <button type="button" data-example="IIT Delhi Campus">IIT Delhi Campus</button>
+              <button type="button" data-example="Jawaharlal Nehru University">Jawaharlal Nehru University</button>
+            </div>
+            <p class="empty-legal">
+              Interior layouts require owner-supplied, authorized documentation. Unknown spaces remain unknown.
+            </p>
+          </section>
+
+          <section id="loading-overlay" class="loading-overlay" hidden aria-live="polite">
+            <div class="loading-card">
+              <div class="loading-scan" aria-hidden="true"></div>
+              <span class="eyebrow">Building geometry</span>
+              <h2 id="loading-title">Assembling campus twin</h2>
+              <p id="loading-message">Researching location context…</p>
+              <div class="loading-track"><span id="loading-bar"></span></div>
+              <div class="loading-meta">
+                <span id="loading-stage">LOCATION</span>
+                <span id="loading-percent">0%</span>
+              </div>
+            </div>
+          </section>
+
+          <div id="viewer-error" class="viewer-notice" role="alert" hidden>
+            <span class="notice-icon">!</span>
+            <div>
+              <strong>Viewer notice</strong>
+              <p id="viewer-error-message"></p>
+            </div>
+            <button id="viewer-error-close" type="button" aria-label="Dismiss viewer notice">×</button>
+          </div>
+
+          <div id="model-controls" class="model-controls" aria-label="Model display controls"></div>
+
+          <div class="statusbar">
+            <div class="statusbar-group">
+              <span id="status-selection" class="status-item">No selection</span>
+              <span class="status-divider"></span>
+              <span id="status-camera" class="status-item mono">ORBIT</span>
+            </div>
+            <div class="statusbar-group">
+              <span id="status-crs" class="status-item mono">ENU · M</span>
+              <span class="status-divider"></span>
+              <span id="status-fps" class="status-item mono">— FPS</span>
+              <button id="fullscreen-button" class="statusbar-button" type="button" aria-label="Toggle fullscreen" title="Fullscreen">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" /></svg>
+              </button>
+            </div>
+          </div>
+        </main>
+
+        <aside id="inspector" class="inspector" aria-label="Model inspection">
+          <div class="inspector-scroll">
+            <div class="inspector-header">
+              <div>
+                <span class="eyebrow">Inspect</span>
+                <h2>Model detail</h2>
+              </div>
+              <button id="inspector-close" class="icon-button mobile-only" type="button" aria-label="Close inspection panel">×</button>
+            </div>
+            <section id="building-panel" class="panel building-panel">
+              <div class="selection-empty">
+                <span class="selection-cross" aria-hidden="true"></span>
+                <p>Select a building in the viewport or hierarchy to inspect its documented and estimated attributes.</p>
+              </div>
+            </section>
+            <section id="floor-panel" class="panel floor-panel" aria-labelledby="floor-heading">
+              <div class="panel-heading">
+                <span class="eyebrow">Levels</span>
+                <span id="floor-source-badge" class="badge badge-neutral">—</span>
+              </div>
+              <h2 id="floor-heading" class="panel-title">Floor selector</h2>
+              <div id="floor-list" class="floor-list">
+                <p class="empty-copy">Floor controls activate for buildings with documented or authorized levels.</p>
+              </div>
+            </section>
+            <section id="model-info" class="panel model-info">
+              <div class="panel-heading">
+                <span class="eyebrow">Exports</span>
+                <span class="mono-label">GLB</span>
+              </div>
+              <div id="export-links" class="export-links">
+                <span class="empty-copy">Model exports appear after geometry is generated.</span>
+              </div>
+            </section>
+          </div>
+        </aside>
+
+        <div id="drawer-scrim" class="drawer-scrim" hidden></div>
+      </div>
+
+      <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+      <dialog id="help-modal" class="help-modal">
+        <button id="help-close" class="modal-close" type="button" aria-label="Close dialog">×</button>
+        <span class="eyebrow">About the prototype</span>
+        <h2>Truth is part of the model.</h2>
+        <p>
+          GeoTwin AI fuses geographic research with procedural 3D construction. Footprints,
+          heights and interiors can come from different sources, so the interface keeps
+          <strong>documented</strong>, <strong>estimated</strong> and <strong>unknown</strong> data visually distinct.
+        </p>
+        <div class="modal-grid">
+          <div><span class="status-dot verified"></span><strong>Documented</strong><br />Directly supported by a source or authorized plan.</div>
+          <div><span class="status-dot estimated"></span><strong>Estimated</strong><br />Inferred by the geometry engine, never presented as surveyed.</div>
+          <div><span class="status-dot unknown"></span><strong>Unknown</strong><br />No geometry is invented for missing architectural detail.</div>
+        </div>
+        <p class="modal-footnote">
+          Interior layouts are generated only from owner-supplied, authorized documentation.
+          This demonstration dataset is synthetic and labelled as such.
+        </p>
+      </dialog>
+
+      <noscript>
+        <div class="fatal-error">GeoTwin AI requires JavaScript and WebGL to display the 3D viewer.</div>
+      </noscript>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

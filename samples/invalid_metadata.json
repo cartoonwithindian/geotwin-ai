@@ -1,0 +1,49 @@
+{
+  "buildings": [
+    {
+      "id": "bad",
+      "name": "Broken",
+      "geometry_status": "estimated",
+      "height_m": -4,
+      "floors_documented": 2,
+      "windows": {
+        "status": "unknown"
+      },
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "floors": [
+        {
+          "level": 0,
+          "name": "bad",
+          "plan_status": "authorized",
+          "rooms": [
+            {
+              "id": "x",
+              "name": "Room",
+              "polygon": [
+                [
+                  1,
+                  2
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}
