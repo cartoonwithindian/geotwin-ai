@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://geotwin.ai/schemas/progress.schema.json",
+  "title": "GeoTwin Progress Event",
+  "description": "A WebSocket progress event. progress is the percentage of actually completed work for the current research/model run, never a timer or simulated value. seq is monotonically increasing per project and can be used with /ws/projects/{project_id}?since_seq=N to replay missed events.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["seq", "project_id", "type", "progress", "stage", "message", "timestamp"],
+  "properties": {
+    "seq": { "type": "integer", "minimum": 1 },
+    "project_id": { "type": "string", "format": "uuid" },
+    "type": {
+      "type": "string",
+      "description": "Machine-readable event type, e.g. research_started, location_resolved, building_identified, geometry_started, model_completed, research_failed.",
+      "minLength": 1
+    },
+    "progress": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "queued",
+        "location",
+        "web_research",
+        "geospatial",
+        "video",
+        "images",
+        "documents",
+        "validation",
+        "geometry",
+        "model",
+        "completed",
+        "failed"
+      ]
+    },
+    "message": { "type": "string" },
+    "data": { "type": "object", "additionalProperties": true },
+    "timestamp": { "type": "string", "format": "date-time" }
+  }
+}

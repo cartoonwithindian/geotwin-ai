@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://geotwin.ai/schemas/model_job.schema.json",
+  "title": "GeoTwin Model Job",
+  "description": "A 3D reconstruction job shared with Agent 2's Blender pipeline. Source footprints are EPSG:4326 ([longitude, latitude]); the prepared geometry specification additionally provides local ENU metres (+X east, +Y north, +Z up) relative to the declared origin. Model files are glTF 2.0 binary (.glb) with metres as units.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["model_id", "project_id", "status", "progress", "stage", "units", "crs", "created_at"],
+  "properties": {
+    "model_id": { "type": "string", "format": "uuid" },
+    "project_id": { "type": "string", "format": "uuid" },
+    "status": {
+      "type": "string",
+      "enum": ["queued", "preparing_geometry", "awaiting_worker", "rendering", "validating", "completed", "failed"]
+    },
+    "progress": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "stage": { "type": "string" },
+    "units": { "type": "string", "const": "meters" },
+    "crs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "model"],
+      "properties": {
+        "source": { "type": "string", "const": "EPSG:4326" },
+        "model": { "type": "string", "const": "local-ENU" },
+        "origin": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "latitude": { "type": "number" },
+            "longitude": { "type": "number" },
+            "altitude_meters": { "type": "number" }
+          }
+        }
+      }
+    },
+    "geometry_spec_url": { "type": ["string", "null"], "format": "uri-reference" },
+    "model": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["format", "url", "size_bytes", "sha256", "validated"],
+          "properties": {
+            "format": { "type": "string", "const": "glb" },
+            "url": { "type": "string", "format": "uri-reference" },
+            "size_bytes": { "type": "integer", "minimum": 1 },
+            "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "validated": { "type": "boolean" },
+            "validation": { "type": ["object", "null"], "additionalProperties": true }
+          }
+        }
+      ]
+    },
+    "options": { "type": "object", "additionalProperties": true },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "error": { "type": ["string", "null"] },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": ["string", "null"], "format": "date-time" },
+    "completed_at": { "type": ["string", "null"], "format": "date-time" }
+  }
+}
