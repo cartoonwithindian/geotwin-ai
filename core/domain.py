@@ -22,6 +22,7 @@ SourceKind = Literal[
     "wikimedia_commons",
     "youtube",
     "google_places",
+    "google_maps",
     "official_website",
     "web",
     "document",
@@ -139,10 +140,32 @@ class ResolvedLocation(BaseModel):
     place_type: str | None = None
     importance: float | None = None
     matched_query: str | None = None
+    wikipedia: str | None = None
+    wikidata: str | None = None
+    website: str | None = None
+    extratags: dict[str, str] = Field(default_factory=dict)
+    confidence: float = 0.0
+    roads: list[dict[str, Any]] = Field(default_factory=list)
 
     @property
     def coordinates(self) -> GeoPoint:
         return GeoPoint(latitude=self.latitude, longitude=self.longitude)
+
+
+class BuildingRef(BaseModel):
+    """Minimal persisted building reference used to attach research claims."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    building_id: str
+    osm_ref: str
+    name: str | None = None
+    floors: int | None = None
+    height_meters: float | None = None
+    latitude: float | None = None
+    longitude: float | None = None
+    has_footprint: bool = True
+    tags: dict[str, str] = Field(default_factory=dict)
 
 
 class MapBuilding(BaseModel):
@@ -229,7 +252,7 @@ class ResearchBundle(BaseModel):
     warnings: list[str] = Field(default_factory=list)
     documents_processed: int = 0
 
-    def merge(self, other: "ResearchBundle") -> "ResearchBundle":
+    def merge(self, other: ResearchBundle) -> ResearchBundle:
         """Return a new bundle with deduplicated source ids."""
         known = {source.source_id for source in self.sources}
         sources = self.sources + [s for s in other.sources if s.source_id not in known]
@@ -241,6 +264,19 @@ class ResearchBundle(BaseModel):
             warnings=self.warnings + other.warnings,
             documents_processed=self.documents_processed + other.documents_processed,
         )
+
+
+class ValidationOutcome(BaseModel):
+    """Result of cross-source validation."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    claims: list[Claim] = Field(default_factory=list)
+    conflicts: list[Conflict] = Field(default_factory=list)
+    missing: list[MissingField] = Field(default_factory=list)
+    confidence: float = 0.0
+    summary: str = ""
+    warnings: list[str] = Field(default_factory=list)
 
 
 class DocumentFacts(BaseModel):

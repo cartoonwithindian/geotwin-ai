@@ -9,9 +9,7 @@ import sys
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-request_id_var: contextvars.ContextVar[str] = contextvars.ContextVar(
-    "request_id", default="-"
-)
+request_id_var: contextvars.ContextVar[str] = contextvars.ContextVar("request_id", default="-")
 
 _SECRET_PATTERNS = (
     re.compile(r"(gh[pousr]_[A-Za-z0-9]{10,})"),
@@ -43,9 +41,7 @@ def configure_logging(level: str = "INFO") -> None:
     handler = logging.StreamHandler(sys.stdout)
     handler.addFilter(_RequestIdFilter())
     handler.setFormatter(
-        _RedactingFormatter(
-            "%(asctime)s %(levelname)-8s [%(request_id)s] %(name)s: %(message)s"
-        )
+        _RedactingFormatter("%(asctime)s %(levelname)-8s [%(request_id)s] %(name)s: %(message)s")
     )
     root.handlers = [handler]
     root.setLevel(level)

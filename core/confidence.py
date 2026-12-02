@@ -43,6 +43,7 @@ def source_confidence(kind: str, reliability: float) -> float:
         "wikidata": 0.62,
         "wikipedia": 0.58,
         "google_places": 0.6,
+        "google_maps": 0.65,
         "nominatim": 0.65,
         "osm": 0.62,
         "wikimedia_commons": 0.5,

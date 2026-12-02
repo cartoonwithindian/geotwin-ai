@@ -1,0 +1,30 @@
+# Git and local environment
+.git
+.gitignore
+.venv
+venv
+.env
+.env.*
+!.env.example
+
+# Caches and test artifacts
+__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.coverage
+htmlcov
+coverage.xml
+
+# Runtime data is supplied through a volume, never baked into the image
+data
+*.db
+*.sqlite3
+*.glb
+*.gltf
+
+# OS/editor noise
+.DS_Store
+.idea
+.vscode

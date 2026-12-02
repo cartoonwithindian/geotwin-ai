@@ -29,11 +29,12 @@ pipeline, APIs, database, validation, deployment.
 | 6 | Validation, conflicts, provenance, confidence | ✅ |
 | 7 | WebSocket live progress | ✅ |
 | 8 | Model jobs, GLB validation, export | ✅ |
-| 9 | Tests | ✅ |
-| 10 | Agent 2 integration guide | ✅ |
+| 9 | Tests (95 passing, offline) | ✅ |
+| 10 | Agent 2 integration guide + deployment | ✅ |
 
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and
-[`docs/AGENT2_INTEGRATION.md`](docs/AGENT2_INTEGRATION.md).
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
+[`docs/AGENT2_INTEGRATION.md`](docs/AGENT2_INTEGRATION.md) and
+[`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md).
 
 ---
 
@@ -43,15 +44,16 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and
 git clone https://github.com/cartoonwithindian/geotwin-ai.git
 cd geotwin-ai
 cp .env.example .env
-# Set GEOTWIN_API_KEY (or keep ALLOW_INSECURE_DEV=true locally)
+# Set GEOTWIN_API_KEY (or keep GEOTWIN_ALLOW_INSECURE_DEV=true locally)
 python3.12 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
+pip install -e ".[dev]"
 uvicorn backend.main:app --reload
 ```
 
 - API docs: <http://localhost:8000/docs>
 - Health: <http://localhost:8000/api/v1/health>
-- Tests: `pytest`
+- Tests: `pytest -q`
+- Runtime-only install: `pip install -r requirements.txt`
 - Optional Blender worker: set `BLENDER_RUNNER_COMMAND` (see integration guide)
 
 Python 3.12+ is required. Runtime data (SQLite DB, uploads, generated files)
@@ -62,7 +64,7 @@ goes to `./data/` and is git-ignored.
 Escaping authentication misconfiguration:
 
 - In production (`GEOTWIN_ENV=production`), `GEOTWIN_API_KEY` is mandatory and
-  `ALLOW_INSECURE_DEV` must be false, enforced at startup.
+  `GEOTWIN_ALLOW_INSECURE_DEV` must be false, enforced at startup.
 - Local development may explicitly set `GEOTWIN_ALLOW_INSECURE_DEV=true`.
 - Write requests use `Authorization: Bearer <key>` or `X-API-Key: <key>`.
 - Read requests are public in the current deployment. Uploaded document
@@ -166,7 +168,8 @@ storeys. The 3D model uses local ENU metres with +X east, +Y north, +Z up.
 Unknown factual values are `null`. Full conventions:
 [`contracts/README.md`](contracts/README.md).
 
-`python -m pytest tests/test_contracts.py` validates the schemas and examples.
+`python -m pytest tests/test_contracts.py` validates the schemas and rejects
+malformed/fabricated values.
 
 ---
 
@@ -196,12 +199,46 @@ the public internet. See `tests/conftest.py`.
 ## Deployment
 
 ```bash
-docker compose up --build
+cp .env.example .env
+# For production: GEOTWIN_ENV=production, a strong GEOTWIN_API_KEY,
+# and GEOTWIN_ALLOW_INSECURE_DEV=false.
+docker compose up --build -d
+docker compose ps
+curl http://localhost:8000/api/v1/health
 ```
+
+The compose file keeps SQLite, uploads and generated artifacts on the
+`geotwin-data` volume (`/app/data`). Back up that volume. If you mount a host
+directory instead, make it writable by UID `10001` (the container user).
+
+Production checklist:
+
+- terminate TLS at a reverse proxy and forward HTTP + WebSocket upgrades;
+- set `GEOTWIN_ENV=production`, `GEOTWIN_API_KEY`, and disable insecure dev;
+- set `GEOTWIN_PUBLIC_BASE_URL` to the public origin so artifact URLs are valid;
+- restrict `GEOTWIN_CORS_ORIGINS` and `GEOTWIN_TRUSTED_HOSTS` to your domains;
+- set a real `GEOTWIN_USER_AGENT` and `GEOTWIN_CONTACT_EMAIL` for Nominatim;
+- keep `data/` and `.env` out of version control and off public backups;
+- put the API behind request-size/time limits at the proxy as well.
 
 SQLite is the initial store; `DATABASE_URL` is the single switch to PostgreSQL.
 The schema is created at startup for this MVP; migrations should move to Alembic
-before multi-node production use.
+before multi-node production use. The in-process rate limiter, task registry and
+WebSocket fan-out also assume one process.
+
+## Known limitations
+
+- Research quality is bounded by source coverage. OSM often lacks height,
+  floor counts and interiors; those values remain `null`.
+- PDF extraction uses text-layer parsing, not OCR. Scanned drawings without a
+  text layer produce no facts rather than guessed dimensions.
+- Image/video analysis is metadata/measurement support, not photogrammetry.
+- The geometry handoff is a spec plus a validated GLB; reconstruction quality
+  and viewer behaviour belong to Agent 2.
+- Read APIs are public in this deployment. Add read auth if the data is
+  sensitive.
+- SQLite, the in-process limiter, the task registry and WebSocket fan-out are
+  single-node. Add PostgreSQL/Alembic and a shared queue before scaling out.
 
 ## Ownership boundaries
 

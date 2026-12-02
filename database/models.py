@@ -7,7 +7,6 @@ from typing import Any
 
 from sqlalchemy import (
     JSON,
-    Boolean,
     DateTime,
     Float,
     ForeignKey,
@@ -30,6 +29,8 @@ class Project(Base):
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     query: Mapped[str] = mapped_column(String(300), nullable=False)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    seed_latitude: Mapped[float | None] = mapped_column(Float, nullable=True)
+    seed_longitude: Mapped[float | None] = mapped_column(Float, nullable=True)
     status: Mapped[str] = mapped_column(String(32), default="created", nullable=False, index=True)
     stage: Mapped[str] = mapped_column(String(32), default="queued", nullable=False)
     research_progress: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
@@ -64,6 +65,9 @@ class Project(Base):
     progress_events: Mapped[list[ProgressEvent]] = relationship(
         back_populates="project", cascade="all, delete-orphan"
     )
+    research_report: Mapped[ResearchReport | None] = relationship(
+        back_populates="project", cascade="all, delete-orphan", uselist=False
+    )
 
 
 class Location(Base):
@@ -81,6 +85,7 @@ class Location(Base):
     bbox: Mapped[list[float] | None] = mapped_column(JSON, nullable=True)
     address: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     boundary: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
+    roads: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
     osm_type: Mapped[str | None] = mapped_column(String(32), nullable=True)
     osm_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
     category: Mapped[str | None] = mapped_column(String(64), nullable=True)
@@ -168,6 +173,9 @@ class ArchitecturalDocument(Base):
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
     project_id: Mapped[str] = mapped_column(
         ForeignKey("projects.id", ondelete="CASCADE"), nullable=False
+    )
+    building_id: Mapped[str | None] = mapped_column(
+        ForeignKey("buildings.id", ondelete="SET NULL"), nullable=True
     )
     filename: Mapped[str] = mapped_column(String(255), nullable=False)
     stored_filename: Mapped[str] = mapped_column(String(255), nullable=False)
@@ -257,6 +265,8 @@ class AgentTask(Base):
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
+    project: Mapped[Project] = relationship(back_populates="agent_tasks")
+
 
 class ValidationReport(Base):
     __tablename__ = "validation_reports"
@@ -277,11 +287,26 @@ class ValidationReport(Base):
     project: Mapped[Project] = relationship(back_populates="validation_reports")
 
 
+class ResearchReport(Base):
+    __tablename__ = "research_reports"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    project_id: Mapped[str] = mapped_column(
+        ForeignKey("projects.id", ondelete="CASCADE"), unique=True, nullable=False
+    )
+    report_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    confidence: Mapped[float] = mapped_column(Float, default=0.0)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, onupdate=utcnow
+    )
+
+    project: Mapped[Project] = relationship(back_populates="research_report")
+
+
 class ProgressEvent(Base):
     __tablename__ = "progress_events"
-    __table_args__ = (
-        Index("ix_progress_events_project_id_id", "project_id", "id"),
-    )
+    __table_args__ = (Index("ix_progress_events_project_id_id", "project_id", "id"),)
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     project_id: Mapped[str] = mapped_column(
@@ -306,6 +331,7 @@ __all__ = [
     "ModelJob",
     "ProgressEvent",
     "Project",
+    "ResearchReport",
     "ResearchSource",
     "ValidationReport",
 ]

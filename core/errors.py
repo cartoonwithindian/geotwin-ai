@@ -28,9 +28,7 @@ class GeoTwinError(Exception):
         self.details = details or {}
 
     def to_dict(self) -> dict[str, Any]:
-        payload: dict[str, Any] = {
-            "error": {"code": self.code, "message": self.message}
-        }
+        payload: dict[str, Any] = {"error": {"code": self.code, "message": self.message}}
         if self.details:
             payload["error"]["details"] = self.details
         return payload

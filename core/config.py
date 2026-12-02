@@ -46,9 +46,7 @@ class Settings(BaseSettings):
 
     # Authentication for write operations
     api_key: SecretStr | None = Field(default=None, validation_alias="GEOTWIN_API_KEY")
-    allow_insecure_dev: bool = Field(
-        default=False, validation_alias="GEOTWIN_ALLOW_INSECURE_DEV"
-    )
+    allow_insecure_dev: bool = Field(default=False, validation_alias="GEOTWIN_ALLOW_INSECURE_DEV")
 
     # Browser integration
     cors_origins_raw: str = Field(
@@ -94,19 +92,16 @@ class Settings(BaseSettings):
     google_places_api_key: SecretStr | None = Field(
         default=None, validation_alias="GOOGLE_PLACES_API_KEY"
     )
-    youtube_api_key: SecretStr | None = Field(
-        default=None, validation_alias="YOUTUBE_API_KEY"
-    )
+    youtube_api_key: SecretStr | None = Field(default=None, validation_alias="YOUTUBE_API_KEY")
 
     # Research tuning
     research_radius_m: int = Field(
         default=500, ge=25, le=5000, validation_alias="GEOTWIN_RESEARCH_RADIUS_M"
     )
-    max_buildings: int = Field(
-        default=500, ge=1, le=5000, validation_alias="GEOTWIN_MAX_BUILDINGS"
-    )
-    max_upload_mb: int = Field(
-        default=25, ge=1, le=200, validation_alias="GEOTWIN_MAX_UPLOAD_MB"
+    max_buildings: int = Field(default=500, ge=1, le=5000, validation_alias="GEOTWIN_MAX_BUILDINGS")
+    max_upload_mb: int = Field(default=25, ge=1, le=200, validation_alias="GEOTWIN_MAX_UPLOAD_MB")
+    max_model_upload_mb: int = Field(
+        default=100, ge=1, le=500, validation_alias="GEOTWIN_MAX_MODEL_UPLOAD_MB"
     )
     http_timeout_s: float = Field(
         default=20.0, ge=1.0, le=120.0, validation_alias="GEOTWIN_HTTP_TIMEOUT_S"
@@ -138,12 +133,10 @@ class Settings(BaseSettings):
         return value
 
     @model_validator(mode="after")
-    def _production_safety(self) -> "Settings":
+    def _production_safety(self) -> Settings:
         if self.environment == "production":
             if self.allow_insecure_dev:
-                raise ValueError(
-                    "GEOTWIN_ALLOW_INSECURE_DEV must be false in production"
-                )
+                raise ValueError("GEOTWIN_ALLOW_INSECURE_DEV must be false in production")
             if self.api_key is None:
                 raise ValueError("GEOTWIN_API_KEY is required in production")
         return self

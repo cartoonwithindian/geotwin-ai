@@ -37,9 +37,7 @@ def verify_api_key(provided: str | None, settings: Settings) -> None:
     if settings.api_key is None:
         if settings.allow_insecure_dev:
             return
-        raise ConfigurationError(
-            "Write authentication is not configured. Set GEOTWIN_API_KEY."
-        )
+        raise ConfigurationError("Write authentication is not configured. Set GEOTWIN_API_KEY.")
     if not provided:
         raise UnauthorizedError("Missing API key for a protected operation.")
     expected = settings.api_key.get_secret_value()

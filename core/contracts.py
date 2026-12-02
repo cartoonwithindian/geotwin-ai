@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import json
 from functools import lru_cache
-from pathlib import Path
 from typing import Any
 
 from jsonschema import Draft202012Validator
@@ -50,8 +49,7 @@ def _validators() -> dict[str, Draft202012Validator]:
         resources.append((schema_id, Resource.from_contents(schema)))
     registry = Registry().with_resources(resources)
     return {
-        name: Draft202012Validator(schema, registry=registry)
-        for name, schema in schemas.items()
+        name: Draft202012Validator(schema, registry=registry) for name, schema in schemas.items()
     }
 
 

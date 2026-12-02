@@ -37,7 +37,7 @@ def parse_height_m(value: str | int | float | None) -> tuple[float | None, str |
         return None, None
     if re.search(r"\d\s*(?:-|–|to)\s*\d", raw):
         return None, f"Height range is ambiguous: {value!r}."
-    match = re.search(r"(\d+(?:\.\d+)?)\s*(m|metres?|meters?|ft|feet|foot|')?\b", raw)
+    match = re.search(r"(\d+(?:\.\d+)?)\s*(m|metres?|meters?|ft|feet|foot|')?", raw)
     if not match:
         return None, f"Could not parse height from {value!r}."
     number = float(match.group(1))
@@ -185,7 +185,7 @@ def parse_room_schedule(text: str) -> list[dict[str, Any]]:
         if not match:
             match = re.match(
                 r"^([A-Za-z]?\d{1,4}[A-Za-z]?)\s+([A-Za-z][A-Za-z /&'-]{1,60}?)\s+"
-                r"(\d+(?:\.\d+)?)\s*(m2|m²|sq\.? ?m)$",
+                r"((?:\d+(?:\.\d+)?)\s*(?:m2|m²|sq\.? ?m))$",
                 line,
                 flags=re.I,
             )

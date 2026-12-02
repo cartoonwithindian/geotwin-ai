@@ -15,6 +15,7 @@ SOURCE_RELIABILITY: dict[str, float] = {
     "nominatim": 0.7,
     "osm": 0.72,
     "google_places": 0.65,
+    "google_maps": 0.68,
     "wikimedia_commons": 0.5,
     "youtube": 0.45,
     "web": 0.35,

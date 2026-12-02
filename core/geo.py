@@ -30,12 +30,16 @@ def local_enu(
     Equirectangular projection is accurate to well under a metre over a campus
     (a few kilometres). The model contract documents this approximation.
     """
-    east = math.radians(longitude - origin_lon) * math.cos(math.radians(origin_lat)) * EARTH_RADIUS_M
+    east = (
+        math.radians(longitude - origin_lon) * math.cos(math.radians(origin_lat)) * EARTH_RADIUS_M
+    )
     north = math.radians(latitude - origin_lat) * EARTH_RADIUS_M
     return east, north
 
 
-def bbox_around(latitude: float, longitude: float, radius_m: float) -> tuple[float, float, float, float]:
+def bbox_around(
+    latitude: float, longitude: float, radius_m: float
+) -> tuple[float, float, float, float]:
     """Return (south, west, north, east) for a radius around a point."""
     dlat = radius_m / EARTH_RADIUS_M * 180.0 / math.pi
     dlon = dlat / max(0.1, math.cos(math.radians(latitude)))
@@ -122,7 +126,10 @@ def geometry_area_m2(geometry: dict[str, Any] | None) -> float:
             return 0.0
         return max(0.0, ring_area_m2(rings[0]) - sum(ring_area_m2(r) for r in rings[1:]))
     if geometry.get("type") == "MultiPolygon":
-        return sum(geometry_area_m2({"type": "Polygon", "coordinates": poly}) for poly in geometry.get("coordinates") or [])
+        return sum(
+            geometry_area_m2({"type": "Polygon", "coordinates": poly})
+            for poly in geometry.get("coordinates") or []
+        )
     return 0.0
 
 
@@ -153,9 +160,20 @@ def normalize_footprint(geometry: dict[str, Any] | None) -> tuple[dict[str, Any]
                 and -90 <= position[1] <= 90
             ):
                 points.append([float(position[0]), float(position[1])])
-        if len(points) < 3:
+        deduped: list[list[float]] = []
+        for point in points:
+            if not deduped or deduped[-1] != point:
+                deduped.append(point)
+        if len(deduped) >= 2 and deduped[0] == deduped[-1]:
+            distinct = {tuple(point) for point in deduped[:-1]}
+        else:
+            distinct = {tuple(point) for point in deduped}
+        if len(distinct) < 3:
             return None
-        return close_ring(points)
+        closed = close_ring(deduped)
+        if ring_area_m2(closed) <= 0:
+            return None
+        return closed
 
     if kind == "Polygon":
         rings = []
