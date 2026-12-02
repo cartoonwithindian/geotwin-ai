@@ -85,7 +85,7 @@ SQLAlchemy 2.0 declarative models (`database/models.py`):
 | `architectural_documents` | Authorized uploads, hash, processing status, extracted facts |
 | `model_jobs` | Geometry/model job state, options, warnings, error |
 | `generated_models` | Validated GLB metadata, hash, URL, validation result |
-| `agent_tasks` | Per-agent execution log for observability |
+| `agent_tasks` | Agent-task records, with start/finish helpers on `ProgressReporter` |
 | `validation_reports` | Validation summary persisted for audit |
 | `progress_events` | Ordered progress event log used for WebSocket replay |
 
