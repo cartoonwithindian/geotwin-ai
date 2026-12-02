@@ -6,9 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-DAILYMOTION_URL = re.compile(
-    r"^https?://(?:www\.)?(?:dailymotion\.com|dai\.ly)/", re.IGNORECASE
-)
+DAILYMOTION_URL = re.compile(r"^https?://(?:www\.)?(?:dailymotion\.com|dai\.ly)/", re.IGNORECASE)
 
 
 def install_package(*packages):
@@ -52,16 +50,12 @@ def build_format_selector(quality, audio_only, format_id):
     if quality == "best":
         return "bestvideo+bestaudio/best"
     return (
-        f"bestvideo[height<={quality}]+bestaudio/"
-        f"best[height<={quality}]/"
-        "bestvideo+bestaudio/best"
+        f"bestvideo[height<={quality}]+bestaudio/best[height<={quality}]/bestvideo+bestaudio/best"
     )
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(
-        description="Download videos or audio from Dailymotion."
-    )
+    parser = argparse.ArgumentParser(description="Download videos or audio from Dailymotion.")
     parser.add_argument("urls", nargs="+", help="Dailymotion video or playlist URL(s)")
     parser.add_argument(
         "-o",
@@ -142,9 +136,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
 
     options = {
-        "format": build_format_selector(
-            args.quality, args.audio_only, args.format_id
-        ),
+        "format": build_format_selector(args.quality, args.audio_only, args.format_id),
         "outtmpl": str(args.output / "%(title)s [%(id)s].%(ext)s"),
         "noplaylist": args.no_playlist,
         "restrictfilenames": args.restrict_filenames,

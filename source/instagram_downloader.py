@@ -143,7 +143,9 @@ def download_stories(instaloader, loader, username, story_id):
     profile = instaloader.Profile.from_username(loader.context, username)
     story_filter = None
     if story_id is not None:
-        story_filter = lambda item: item.mediaid == story_id
+
+        def story_filter(item):
+            return item.mediaid == story_id
 
     print(f"Downloading stories from @{profile.username}...")
     loader.download_stories(
@@ -239,14 +241,12 @@ def main():
         return 2
 
     has_profile = any(item[0] == "profile" for item in items)
-    needs_login = (
-        any(item[0] == "stories" for item in items)
-        or (has_profile and (args.stories or args.highlights))
+    needs_login = any(item[0] == "stories" for item in items) or (
+        has_profile and (args.stories or args.highlights)
     )
     if needs_login and not args.username:
         print(
-            "Error: stories and highlights require login. "
-            "Use --username YOUR_USERNAME.",
+            "Error: stories and highlights require login. Use --username YOUR_USERNAME.",
             file=sys.stderr,
         )
         return 2
