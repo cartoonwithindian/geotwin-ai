@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import logging
 from typing import Any
+from urllib.parse import urlencode
 
 from core.config import Settings
 from core.domain import GeospatialResult, MapBuilding, MapRoad
@@ -74,7 +75,7 @@ class OverpassClient:
         response = await self.http.request(
             "POST",
             self.settings.overpass_url,
-            data={"data": query},
+            data=urlencode({"data": query}),
             headers={"Content-Type": "application/x-www-form-urlencoded"},
             limiter=OVERPASS_LIMITER,
             max_bytes=40 * 1024 * 1024,

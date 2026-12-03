@@ -96,6 +96,10 @@ def init_db(settings: Settings | None = None) -> None:
     """Create tables if missing and verify connectivity."""
     settings = settings or get_settings()
     settings.ensure_directories()
+    # Importing the models registers their tables on Base.metadata. Without
+    # this, a CLI process that only imports ``init_db`` creates an empty schema.
+    from database import models  # noqa: F401
+
     engine = get_engine(settings)
     Base.metadata.create_all(engine)
     with engine.connect() as connection:

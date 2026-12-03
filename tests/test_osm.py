@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
-from sources.overpass import build_query, parse_overpass_elements
+import httpx
+import pytest
+
+from sources.http import SafeHttpClient
+from sources.overpass import OverpassClient, build_query, parse_overpass_elements
 
 
 def _ring(delta: float, lat: float = 51.5, lon: float = -0.12):
@@ -119,3 +123,27 @@ def test_build_query_is_bounded_and_includes_roads():
     assert 'relation["building"]' in query
     assert 'way["highway"]' in query
     assert "out geom;" in query
+
+
+@pytest.mark.asyncio
+async def test_overpass_posts_form_encoded_query(settings):
+    online = settings.model_copy(update={"offline": False})
+    captured: dict[str, object] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        captured["content_type"] = request.headers.get("content-type")
+        captured["body"] = request.content
+        return httpx.Response(200, json={"elements": []})
+
+    transport = httpx.MockTransport(handler)
+    async with SafeHttpClient(
+        online, resolver=lambda host: ["93.184.216.34"], transport=transport
+    ) as http:
+        result = await OverpassClient(online, http).collect(28.5244, 77.1854, radius_m=100)
+
+    assert result.buildings == []
+    assert captured["content_type"] == "application/x-www-form-urlencoded"
+    body = captured["body"]
+    assert isinstance(body, bytes)
+    assert b"data=" in body
+    assert b"around%3A100%2C28.5244000%2C77.1854000" in body

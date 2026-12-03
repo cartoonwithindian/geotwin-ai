@@ -155,7 +155,7 @@ class ResearchAgent:
         for building in buildings:
             qid = building.tags.get("wikidata")
             if qid:
-                wikidata_targets.append((qid, "building", building))
+                wikidata_targets.append((qid, "building", building.building_id))
         if wiki_page and wiki_page.wikibase_item:
             subject, subject_id, attached = self._subject_for(
                 location, location_id, buildings, wikidata=wiki_page.wikibase_item
